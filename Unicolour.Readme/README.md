@@ -3,7 +3,7 @@
 [![GitLab](https://badgen.net/static/gitlab/source/ff1493?icon=gitlab)](https://gitlab.com/Wacton/Unicolour)
 [![NuGet](https://badgen.net/nuget/v/Wacton.Unicolour?icon)](https://www.nuget.org/packages/Wacton.Unicolour/)
 [![pipeline status](https://gitlab.com/Wacton/Unicolour/badges/main/pipeline.svg)](https://gitlab.com/Wacton/Unicolour/-/commits/main)
-[![tests passed](https://badgen.net/static/tests/349,353/green/)](https://gitlab.com/Wacton/Unicolour/-/pipelines)
+[![tests passed](https://badgen.net/static/tests/427,752/green/)](https://gitlab.com/Wacton/Unicolour/-/pipelines)
 [![coverage report](https://gitlab.com/Wacton/Unicolour/badges/main/coverage.svg)](https://gitlab.com/Wacton/Unicolour/-/pipelines)
 ![AI generated](https://badgen.net/static/ai%20generated/%20zero%20%25%20✨/8800ff/)
 
@@ -859,6 +859,7 @@ Some commonly used profiles can be found in the [ICC profile registry](https://w
 - Parameters
   - ICC profile (`.icc` file)
   - Rendering intent
+  - Clipping policy for negative XYZ values (when PCS is LAB and PCS adjustment is required)
 
 ### White points
 Most colour spaces are impacted by the reference white point.

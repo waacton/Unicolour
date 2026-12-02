@@ -35,8 +35,8 @@ internal abstract class Transform
         this.hasPerceptualHandling = hasPerceptualHandling;
     }
 
-    internal abstract double[] ToXyz(double[] deviceValues, Intent intent);
-    internal abstract double[] FromXyz(double[] xyz, Intent intent);
+    internal abstract double[] ToXyz(double[] deviceValues, Intent intent, bool clipNegativeXyz = true);
+    internal abstract double[] FromXyz(double[] xyz, Intent intent, bool clipNegativeXyz = true);
     
     // A -> CLUT -> B (or input -> CLUT -> output)
     internal static double[] AB(double[] aCurveInputs, List<Curve> aCurves, Clut clut, List<Curve> bCurves)
@@ -117,7 +117,7 @@ internal abstract class Transform
         AbsoluteColorimetric
     }
     
-    protected double[] AdjustXyz(double[] xyz, Intent intent, bool isDeviceToPcs)
+    protected double[] AdjustXyz(double[] xyz, Intent intent, bool isDeviceToPcs, bool clipNegativeXyz)
     {
         var pcsAdjustment = intent switch
         {
@@ -125,20 +125,16 @@ internal abstract class Transform
             Intent.AbsoluteColorimetric => PcsAdjustment.AbsoluteColorimetric,
             _ => PcsAdjustment.None
         };
-
+        
         /*
          * when using LAB PCS, negative values are clipped before PCS adjustment
-         * see DemoIccMAX --- IccCmm.cpp > CIccXform::AdjustPCS > CIccPCS::LabToXyz > IccUtil.cpp icLabtoXYZ > icICubeth (assumes #ifndef SAMPLEICC_NOCLIPLABTOXYZ)
-         * triggered by CIccXform::CheckDstAbs after transform when device-to-PCS
-         * triggered by CIccXform::CheckSrcAbs before transform when PCS-to-device
+         * see iccDEV with default compilatiuon flag #ifndef SAMPLEICC_NOCLIPLABTOXYZ
+         * e.g. CIccCmm::Apply --> CIccApplyCmm::Apply --> CIccApplyXform::Apply --> CIccPcsXform::Apply --> CIccApplyPcsStep::Apply
+         *      --> CIccPcsStepLab2ToXYZ::Apply IccCmm.cpp:4807 --> icLabtoXYZ IccUtil.cpp:874 --> icICubeth IccUtil.cpp:849
          */
-        if (IsLabPcs)
+        if (pcsAdjustment != PcsAdjustment.None && IsLabPcs && clipNegativeXyz)
         {
-            xyz = pcsAdjustment switch
-            {
-                PcsAdjustment.None => xyz,
-                _ => NegativeClip(xyz)
-            };
+            xyz = NegativeClip(xyz);
         }
         
         xyz = pcsAdjustment switch
@@ -147,21 +143,6 @@ internal abstract class Transform
             PcsAdjustment.AbsoluteColorimetric => AdjustXyzAbsolute(xyz, isDeviceToPcs),
             _ => xyz
         };
-
-        /*
-         * when using XYZ PCS, negative values are clipped after PCS adjustment
-         * see DemoIccMAX --- IccCmm.cpp > CIccXform::AdjustPCS > CIccPCS::NegClip (assumes #ifndef SAMPLEICC_NOCLIPLABTOXYZ)
-         * triggered by CIccXform::CheckDstAbs after transform when device-to-PCS
-         * triggered by CIccXform::CheckSrcAbs before transform when PCS-to-device
-         */
-        if (!IsLabPcs)
-        {
-            xyz = pcsAdjustment switch
-            {
-                PcsAdjustment.None => xyz,
-                _ => NegativeClip(xyz)
-            };
-        }
         
         return xyz;
     }
@@ -210,8 +191,8 @@ internal abstract class Transform
     private static double XyzToIccXyz(double value) => value * 32768.0 / 65535.0;
     private static double IccXyzToXyz(double value) => value * 65535.0 / 32768.0;
     
-    internal static double[] LabToXyz(double[] lab) => Lab.ToXyz(new Lab(lab[0], lab[1], lab[2]), XyzD50.WhitePoint).ToArray();
-    internal static double[] XyzToLab(double[] xyz) => Lab.FromXyz(new Xyz(xyz[0], xyz[1], xyz[2], XyzD50.WhitePoint)).ToArray();
+    internal static double[] LabToXyz(double[] lab) => Lab.ToXyz(new Lab(lab[0], lab[1], lab[2]), XyzD50.WhitePoint).Values;
+    internal static double[] XyzToLab(double[] xyz) => Lab.FromXyz(new Xyz(xyz[0], xyz[1], xyz[2], XyzD50.WhitePoint)).Values;
 
     private static double[] NegativeClip(double[] xyz) => xyz.Select(NegativeClip).ToArray();
     private static double NegativeClip(double value) => Math.Max(value, 0);

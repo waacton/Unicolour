@@ -32,7 +32,7 @@ public partial class IccPicker : ComponentBase
         try
         {
             var profile = new Profile(memory.ToArray(), file.Name);
-            config = new Configuration(iccConfig: new IccConfiguration(profile, profile.Name));
+            config = new Configuration(iccConfig: new IccConfiguration(profile, name: profile.Name));
         }
         catch (Exception)
         {
@@ -57,7 +57,7 @@ public partial class IccPicker : ComponentBase
         
         for (var i = 0; i < axes.Length; i++)
         {
-            var value = State.Colour.Icc.Values[i];
+            var value = State.Colour.Icc[i];
             var slider = new GradientColourSlider
             {
                 Value = value,

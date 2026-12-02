@@ -53,8 +53,8 @@ public class Randomiser(int Seed)
             ColourSpace.Okhwb => Okhwb(),
             ColourSpace.Oklrab => Oklrab(),
             ColourSpace.Oklrch => Oklrch(),
-            ColourSpace.Cam02 => Cam02(),
-            ColourSpace.Cam16 => Cam16(),
+            ColourSpace.Cam02Ucs => Cam02(),
+            ColourSpace.Cam16Ucs => Cam16(),
             ColourSpace.Hct => Hct(),
             ColourSpace.Munsell => Munsell(),
             _ => throw new ArgumentOutOfRangeException(nameof(colourSpace), colourSpace, null)
@@ -67,48 +67,52 @@ public class Randomiser(int Seed)
         Double(), Double(), Double(), Double(), Double(), Double(), Double(), Double(), Double(), Double(), Double(), Double(), Double(), Double(), Double()
     ];
 
+    private static readonly WhitePoint WhitePoint = Illuminant.D65.GetWhitePoint(Observer.Degree2);
+
     // W3C has useful information about the practical range of values (e.g. https://www.w3.org/TR/css-color-4/#serializing-oklab-oklch)
-    private ColourTriplet Rgb255() => new(Int(256), Int(256), Int(256));
-    private ColourTriplet Rgb() => new(Double(), Double(), Double());
-    private ColourTriplet RgbLinear() => new(Double(), Double(), Double());
-    private ColourTriplet Hsb() => new(Double(0, 360), Double(), Double());
-    private ColourTriplet Hsl() => new(Double(0, 360), Double(), Double());
-    private ColourTriplet Hwb() => new(Double(0, 360), Double(), Double());
-    private ColourTriplet Hsi() => new(Double(0, 360), Double(), Double());
-    private ColourTriplet Xyz() => new(Double(), Double(), Double());
-    private ColourTriplet Xyy() => new(Double(), Double(), Double());
-    private ColourTriplet Wxy() => new(Double() >= 0.5 ? Double(360, 700) : Double(-566, -493.5), Double(), Double());
-    private ColourTriplet Lab() => new(Double(0, 100), Double(-128, 128), Double(-128, 128));
-    private ColourTriplet Lchab() => new(Double(0, 100), Double(0, 230), Double(0, 360));
-    private ColourTriplet Luv() => new(Double(0, 100), Double(-100, 100), Double(-100, 100));
-    private ColourTriplet Lchuv() => new(Double(0, 100), Double(0, 230), Double(0, 360));
-    private ColourTriplet Hsluv() => new(Double(0, 360), Double(0, 100), Double(0, 100));
-    private ColourTriplet Hpluv() => new(Double(0, 360), Double(0, 100), Double(0, 100));
-    private ColourTriplet Ypbpr() => new(Double(), Double(-0.5, 0.5), Double(-0.5, 0.5));
-    private ColourTriplet Ycbcr() => new(Double(0, 255), Double(0, 255), Double(0, 255));
-    private ColourTriplet Ycgco() => new(Double(), Double(-0.5, 0.5), Double(-0.5, 0.5));
-    private ColourTriplet Yuv() => new(Double(), Double(-0.436, 0.436), Double(-0.614, 0.614));
-    private ColourTriplet Yiq() => new(Double(), Double(-0.595, 0.595), Double(-0.522, 0.522));
-    private ColourTriplet Ydbdr() => new(Double(), Double(-1.333, 1.333), Double(-1.333, 1.333));
-    private ColourTriplet Tsl() => new(Double(0, 360), Double(), Double());
-    private ColourTriplet Xyb() => new(Double(-0.03, 0.03), Double(), Double(-0.4, 0.4)); 
-    private ColourTriplet Lms() => new(Double(), Double(), Double());
-    private ColourTriplet Ipt() => new(Double(), Double(-0.75, 0.75), Double(-0.75, 0.75)); 
-    private ColourTriplet Ictcp() => new(Double(), Double(-0.5, 0.5), Double(-0.5, 0.5)); 
-    private ColourTriplet Jzazbz() => new(Double(0, 0.17), Double(-0.10, 0.11), Double(-0.16, 0.12)); // from own test values (SDR) - ranges suggested by paper (0->1, -0.5->0.5, -0.5->0.5) easily produce XYZ with NaNs [https://doi.org/10.1364/OE.25.015131]
-    private ColourTriplet Jzczhz() => new(Double(0, 0.17), Double(0, 0.16), Double(0, 360)); // from own test values (SDR)
-    private ColourTriplet Oklab() => new(Double(), Double(-0.5, 0.5), Double(-0.5, 0.5));
-    private ColourTriplet Oklch() => new(Double(), Double(0, 0.5), Double(0, 360));
-    private ColourTriplet Okhsv() => new(Double(0, 360), Double(), Double());
-    private ColourTriplet Okhsl() => new(Double(0, 360), Double(), Double());
-    private ColourTriplet Okhwb() => new(Double(0, 360), Double(), Double());
-    private ColourTriplet Oklrab() => new(Double(), Double(-0.5, 0.5), Double(-0.5, 0.5));
-    private ColourTriplet Oklrch() => new(Double(), Double(0, 0.5), Double(0, 360));
-    private ColourTriplet Cam02() => new(Double(0, 100), Double(-50, 50), Double(-50, 50)); // from own test values 
-    private ColourTriplet Cam16() => new(Double(0, 100), Double(-50, 50), Double(-50, 50)); // from own test values
-    private ColourTriplet Hct() => new(Double(0, 360), Double(0, 120), Double(0, 100)); // from own test values 
-    private ColourTriplet Munsell() => new(Double(0, 360), Double(0, 10), Double(0, 26)); // from data of "real" colours (smaller range than used in Unicolour)
+    private ColourTriplet Rgb255() => new Rgb255(Int(256), Int(256), Int(256));
+    private ColourTriplet Rgb() => new Rgb(Double(), Double(), Double());
+    private ColourTriplet RgbLinear() => new RgbLinear(Double(), Double(), Double());
+    private ColourTriplet Hsb() => new Hsb(Double(0, 360), Double(), Double());
+    private ColourTriplet Hsl() => new Hsl(Double(0, 360), Double(), Double());
+    private ColourTriplet Hwb() => new Hwb(Double(0, 360), Double(), Double());
+    private ColourTriplet Hsi() => new Hsi(Double(0, 360), Double(), Double());
+    private ColourTriplet Xyz() => new Xyz(Double(), Double(), Double(), WhitePoint);
+    private ColourTriplet Xyy() => new Xyy(Double(), Double(), Double(), WhitePoint);
+    private ColourTriplet Wxy() => new Wxy(Double() >= 0.5 ? Double(360, 700) : Double(-566, -493.5), Double(), Double());
+    private ColourTriplet Lab() => new Lab(Double(0, 100), Double(-128, 128), Double(-128, 128));
+    private ColourTriplet Lchab() => new Lchab(Double(0, 100), Double(0, 230), Double(0, 360));
+    private ColourTriplet Luv() => new Luv(Double(0, 100), Double(-100, 100), Double(-100, 100));
+    private ColourTriplet Lchuv() => new Lchuv(Double(0, 100), Double(0, 230), Double(0, 360));
+    private ColourTriplet Hsluv() => new Hsluv(Double(0, 360), Double(0, 100), Double(0, 100));
+    private ColourTriplet Hpluv() => new Hpluv(Double(0, 360), Double(0, 100), Double(0, 100));
+    private ColourTriplet Ypbpr() => new Ypbpr(Double(), Double(-0.5, 0.5), Double(-0.5, 0.5));
+    private ColourTriplet Ycbcr() => new Ycbcr(Double(0, 255), Double(0, 255), Double(0, 255));
+    private ColourTriplet Ycgco() => new Ycgco(Double(), Double(-0.5, 0.5), Double(-0.5, 0.5));
+    private ColourTriplet Yuv() => new Yuv(Double(), Double(-0.436, 0.436), Double(-0.614, 0.614));
+    private ColourTriplet Yiq() => new Yiq(Double(), Double(-0.595, 0.595), Double(-0.522, 0.522));
+    private ColourTriplet Ydbdr() => new Ydbdr(Double(), Double(-1.333, 1.333), Double(-1.333, 1.333));
+    private ColourTriplet Tsl() => new Tsl(Double(0, 360), Double(), Double());
+    private ColourTriplet Xyb() => new Xyb(Double(-0.03, 0.03), Double(), Double(-0.4, 0.4)); 
+    private ColourTriplet Lms() => new Lms(Double(), Double(), Double());
+    private ColourTriplet Ipt() => new Ipt(Double(), Double(-0.75, 0.75), Double(-0.75, 0.75)); 
+    private ColourTriplet Ictcp() => new Ictcp(Double(), Double(-0.5, 0.5), Double(-0.5, 0.5)); 
+    private ColourTriplet Jzazbz() => new Jzazbz(Double(0, 0.17), Double(-0.10, 0.11), Double(-0.16, 0.12)); // from own test values (SDR) - ranges suggested by paper (0->1, -0.5->0.5, -0.5->0.5) easily produce XYZ with NaNs [https://doi.org/10.1364/OE.25.015131]
+    private ColourTriplet Jzczhz() => new Jzczhz(Double(0, 0.17), Double(0, 0.16), Double(0, 360)); // from own test values (SDR)
+    private ColourTriplet Oklab() => new Oklab(Double(), Double(-0.5, 0.5), Double(-0.5, 0.5));
+    private ColourTriplet Oklch() => new Oklch(Double(), Double(0, 0.5), Double(0, 360));
+    private ColourTriplet Okhsv() => new Okhsv(Double(0, 360), Double(), Double());
+    private ColourTriplet Okhsl() => new Okhsl(Double(0, 360), Double(), Double());
+    private ColourTriplet Okhwb() => new Okhwb(Double(0, 360), Double(), Double());
+    private ColourTriplet Oklrab() => new Oklrab(Double(), Double(-0.5, 0.5), Double(-0.5, 0.5));
+    private ColourTriplet Oklrch() => new Oklrch(Double(), Double(0, 0.5), Double(0, 360));
+    private ColourTriplet Cam02() => new LocalProject::Wacton.Unicolour.Cam02.Ucs(Double(0, 100), Double(-50, 50), Double(-50, 50)); // from own test values 
+    private ColourTriplet Cam16() => new LocalProject::Wacton.Unicolour.Cam16.Ucs(Double(0, 100), Double(-50, 50), Double(-50, 50)); // from own test values
+    private ColourTriplet Hct() => new Hct(Double(0, 360), Double(0, 120), Double(0, 100)); // from own test values 
+    private ColourTriplet Munsell() => new Munsell(Double(0, 10), MunsellHues[Int(MunsellHues.Length - 1)], Double(0, 10), Double(0, 26)); // from data of "real" colours (smaller range than used in Unicolour)
     private double Alpha() => Double();
+
+    private readonly string[] MunsellHues = ["R", "YR", "Y", "GY", "G", "BG", "B", "PB", "P", "RP"];
     
     private Temperature Temperature() => new(Double(1000, 20000), Double(-0.05, 0.05));
     private Chromaticity Chromaticity() => new(Double(0, 0.75), Double(0, 0.85));

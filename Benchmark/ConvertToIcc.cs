@@ -76,6 +76,6 @@ public class ConvertToIcc
     public double[] New()
     {
         var colour = new Local.Unicolour(LocalConfig, ColourSpace.ToLocal(), Tuple);
-        return colour.Icc.Values;
+        return colour.Icc.ToArray();
     }
 }

@@ -11,7 +11,7 @@ using BenchmarkDotNet.Jobs;
 
 namespace Benchmark;
 
-[SimpleJob(RuntimeMoniker.Net472)]
+// [SimpleJob(RuntimeMoniker.Net472)]
 [SimpleJob(RuntimeMoniker.Net10_0)]
 [Config(typeof(Config))]
 public class ConvertColourSpace
@@ -74,20 +74,20 @@ public class ConvertColourSpace
     public (double, double, double) New(ColourSpaceWrapper targetColourSpace)
     {
         var colour = new Local.Unicolour(LocalConfig, InitialColourSpace.ToLocal(), Tuple); // Construct benchmark can isolate the duration of this action
-        return colour.GetRepresentation(targetColourSpace.ToLocal()).Tuple; 
+        return colour.GetTriplet(targetColourSpace.ToLocal()).Tuple; 
     }
     
     public ColourSpaceWrapper[] TargetColourSpaces =>
     [
-        ColourSpaceWrapper.Rgb, ColourSpaceWrapper.Rgb255, ColourSpaceWrapper.RgbLinear,
-        ColourSpaceWrapper.Hsb, ColourSpaceWrapper.Hsl, ColourSpaceWrapper.Hwb, ColourSpaceWrapper.Hsi,
-        ColourSpaceWrapper.Xyz, ColourSpaceWrapper.Xyy, ColourSpaceWrapper.Wxy,
-        ColourSpaceWrapper.Lab, ColourSpaceWrapper.Lchab, ColourSpaceWrapper.Luv, ColourSpaceWrapper.Lchuv, ColourSpaceWrapper.Hsluv, ColourSpaceWrapper.Hpluv,
-        ColourSpaceWrapper.Ypbpr, ColourSpaceWrapper.Ycbcr, ColourSpaceWrapper.Ycgco, ColourSpaceWrapper.Yuv, ColourSpaceWrapper.Yiq, ColourSpaceWrapper.Ydbdr,
-        ColourSpaceWrapper.Tsl, ColourSpaceWrapper.Xyb,
-        ColourSpaceWrapper.Ipt, ColourSpaceWrapper.Ictcp, ColourSpaceWrapper.Jzazbz, ColourSpaceWrapper.Jzczhz,
-        ColourSpaceWrapper.Oklab, ColourSpaceWrapper.Oklch, ColourSpaceWrapper.Okhsv, ColourSpaceWrapper.Okhsl, ColourSpaceWrapper.Okhwb,
+        // ColourSpaceWrapper.Rgb, ColourSpaceWrapper.Rgb255, ColourSpaceWrapper.RgbLinear,
+        // ColourSpaceWrapper.Hsb, ColourSpaceWrapper.Hsl, ColourSpaceWrapper.Hwb, ColourSpaceWrapper.Hsi,
+        // ColourSpaceWrapper.Xyz, ColourSpaceWrapper.Xyy, ColourSpaceWrapper.Wxy,
+        // ColourSpaceWrapper.Lab, ColourSpaceWrapper.Lchab, ColourSpaceWrapper.Luv, ColourSpaceWrapper.Lchuv, ColourSpaceWrapper.Hsluv, ColourSpaceWrapper.Hpluv,
+        // ColourSpaceWrapper.Ypbpr, ColourSpaceWrapper.Ycbcr, ColourSpaceWrapper.Ycgco, ColourSpaceWrapper.Yuv, ColourSpaceWrapper.Yiq, ColourSpaceWrapper.Ydbdr,
+        // ColourSpaceWrapper.Tsl, ColourSpaceWrapper.Xyb,
+        // ColourSpaceWrapper.Ipt, ColourSpaceWrapper.Ictcp, ColourSpaceWrapper.Jzazbz, ColourSpaceWrapper.Jzczhz,
+        // ColourSpaceWrapper.Oklab, ColourSpaceWrapper.Oklch, ColourSpaceWrapper.Okhsv, ColourSpaceWrapper.Okhsl, ColourSpaceWrapper.Okhwb,
         ColourSpaceWrapper.Cam02, ColourSpaceWrapper.Cam16,
-        ColourSpaceWrapper.Hct
+        // ColourSpaceWrapper.Hct
     ];
 }

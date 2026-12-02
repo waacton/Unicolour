@@ -79,6 +79,6 @@ public class ConvertFromIcc
     public (double, double, double) New()
     {
         var colour = new Local.Unicolour(LocalConfig, new Local.Icc.Channels(ChannelValues));
-        return colour.GetRepresentation(ColourSpace.ToLocal()).Tuple;
+        return colour.GetTriplet(ColourSpace.ToLocal()).Tuple;
     }
 }

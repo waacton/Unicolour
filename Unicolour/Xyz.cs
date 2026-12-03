@@ -60,7 +60,7 @@ public record Xyz : ColourTriplet
     internal const int StartWavelength = 360;
     private const int EndWavelength = 780;
     internal const int WavelengthCount = EndWavelength - StartWavelength + 1;
-    private static readonly int[] TargetWavelengths = Enumerable.Range(StartWavelength, WavelengthCount).ToArray();
+    private static int[] TargetWavelengths => field ??= Enumerable.Range(StartWavelength, WavelengthCount).ToArray();
 
     internal static Xyz FromSpd(Spd spd, Observer observer, WhitePoint whitePoint)
     {

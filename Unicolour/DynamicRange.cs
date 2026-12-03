@@ -14,8 +14,8 @@ public class DynamicRange
      */
     internal const double HlgDefaultWhiteLevel = 0.75;
     
-    public static readonly DynamicRange Standard = new(100, 100, 0.1, HlgDefaultWhiteLevel, "SDR");
-    public static readonly DynamicRange High = new(NominalWhiteLuminance, 1000, 0, HlgDefaultWhiteLevel, "HDR");
+    public static DynamicRange Standard => field ??= new(100, 100, 0.1, HlgDefaultWhiteLevel, "SDR");
+    public static DynamicRange High => field ??= new(NominalWhiteLuminance, 1000, 0, HlgDefaultWhiteLevel, "HDR");
     
     public double WhiteLuminance { get; }
     public double MaxLuminance { get; }

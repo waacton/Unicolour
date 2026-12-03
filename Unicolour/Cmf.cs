@@ -6,7 +6,7 @@ public class Cmf : Dictionary<int, (double x, double y, double z)>
     internal const int StartWavelength = 360;
     internal const int EndWavelength = 830;
     private const int WavelengthCount = EndWavelength - StartWavelength + 1;
-    public static readonly int[] RequiredWavelengths = Enumerable.Range(StartWavelength, WavelengthCount).ToArray();
+    public static int[] RequiredWavelengths => field ??= Enumerable.Range(StartWavelength, WavelengthCount).ToArray();
 
     public bool IsValid => GetIsValid();
     
@@ -28,7 +28,7 @@ public class Cmf : Dictionary<int, (double x, double y, double z)>
         return wavelengths.SequenceEqual(RequiredWavelengths);
     }
     
-    internal static Cmf Degree2 => new()
+    internal static Cmf Degree2 => field ??= new Cmf
     {
         { 360, (0.0001299, 0.000003917, 0.0006061) },
         { 361, (0.000145847, 0.000004393581, 0.0006808792) },
@@ -503,7 +503,7 @@ public class Cmf : Dictionary<int, (double x, double y, double z)>
         { 830, (0.000001251141, 0.00000045181, 0) }
     };
 
-    internal static Cmf Degree10 => new()
+    internal static Cmf Degree10 => field ??= new Cmf
     {
         { 360, (0.0000001222, 0.000000013398, 0.000000535027) },
         { 361, (0.000000185138, 0.000000020294, 0.00000081072) },

@@ -2,30 +2,30 @@
 
 public class RgbConfiguration
 {
-    public static readonly RgbConfiguration StandardRgb = RgbModels.StandardRgb.RgbConfiguration;
-    public static readonly RgbConfiguration DisplayP3 = RgbModels.DisplayP3.RgbConfiguration;
-    public static readonly RgbConfiguration Rec2020 = RgbModels.Rec2020.RgbConfiguration;
-    public static readonly RgbConfiguration Rec2100Pq = RgbModels.Rec2100Pq.RgbConfiguration;
-    public static readonly RgbConfiguration Rec2100Hlg = RgbModels.Rec2100Hlg.RgbConfiguration;
-    public static readonly RgbConfiguration A98 = RgbModels.A98.RgbConfiguration;
-    public static readonly RgbConfiguration ProPhoto = RgbModels.ProPhoto.RgbConfiguration;
-    public static readonly RgbConfiguration Aces20651 = RgbModels.Aces20651.RgbConfiguration;
-    public static readonly RgbConfiguration Acescg = RgbModels.Acescg.RgbConfiguration;
-    public static readonly RgbConfiguration Acescct = RgbModels.Acescct.RgbConfiguration;
-    public static readonly RgbConfiguration Acescc = RgbModels.Acescc.RgbConfiguration;
-    public static readonly RgbConfiguration Rec601Line625 = RgbModels.Rec601Line625.RgbConfiguration;
-    public static readonly RgbConfiguration Rec601Line525 = RgbModels.Rec601Line525.RgbConfiguration;
-    public static readonly RgbConfiguration Rec709 = RgbModels.Rec709.RgbConfiguration;
-    public static readonly RgbConfiguration XvYcc = RgbModels.XvYcc.RgbConfiguration;
-    public static readonly RgbConfiguration Pal = RgbModels.Pal.RgbConfiguration;
-    public static readonly RgbConfiguration PalM = RgbModels.PalM.RgbConfiguration;
-    public static readonly RgbConfiguration Pal625 = RgbModels.Pal625.RgbConfiguration;
-    public static readonly RgbConfiguration Pal525 = RgbModels.Pal525.RgbConfiguration;
-    public static readonly RgbConfiguration Ntsc = RgbModels.Ntsc.RgbConfiguration;
-    public static readonly RgbConfiguration NtscSmpteC = RgbModels.NtscSmpteC.RgbConfiguration;
-    public static readonly RgbConfiguration Ntsc525 = RgbModels.Ntsc525.RgbConfiguration;
-    public static readonly RgbConfiguration Secam = RgbModels.Secam.RgbConfiguration;
-    public static readonly RgbConfiguration Secam625 = RgbModels.Secam625.RgbConfiguration;
+    public static RgbConfiguration StandardRgb => field ??= RgbModels.StandardRgb.RgbConfiguration;
+    public static RgbConfiguration DisplayP3 => field ??= RgbModels.DisplayP3.RgbConfiguration;
+    public static RgbConfiguration Rec2020 => field ??= RgbModels.Rec2020.RgbConfiguration;
+    public static RgbConfiguration Rec2100Pq => field ??= RgbModels.Rec2100Pq.RgbConfiguration;
+    public static RgbConfiguration Rec2100Hlg => field ??= RgbModels.Rec2100Hlg.RgbConfiguration;
+    public static RgbConfiguration A98 => field ??= RgbModels.A98.RgbConfiguration;
+    public static RgbConfiguration ProPhoto => field ??= RgbModels.ProPhoto.RgbConfiguration;
+    public static RgbConfiguration Aces20651 => field ??= RgbModels.Aces20651.RgbConfiguration;
+    public static RgbConfiguration Acescg => field ??= RgbModels.Acescg.RgbConfiguration;
+    public static RgbConfiguration Acescct => field ??= RgbModels.Acescct.RgbConfiguration;
+    public static RgbConfiguration Acescc => field ??= RgbModels.Acescc.RgbConfiguration;
+    public static RgbConfiguration Rec601Line625 => field ??= RgbModels.Rec601Line625.RgbConfiguration;
+    public static RgbConfiguration Rec601Line525 => field ??= RgbModels.Rec601Line525.RgbConfiguration;
+    public static RgbConfiguration Rec709 => field ??= RgbModels.Rec709.RgbConfiguration;
+    public static RgbConfiguration XvYcc => field ??= RgbModels.XvYcc.RgbConfiguration;
+    public static RgbConfiguration Pal => field ??= RgbModels.Pal.RgbConfiguration;
+    public static RgbConfiguration PalM => field ??= RgbModels.PalM.RgbConfiguration;
+    public static RgbConfiguration Pal625 => field ??= RgbModels.Pal625.RgbConfiguration;
+    public static RgbConfiguration Pal525 => field ??= RgbModels.Pal525.RgbConfiguration;
+    public static RgbConfiguration Ntsc => field ??= RgbModels.Ntsc.RgbConfiguration;
+    public static RgbConfiguration NtscSmpteC => field ??= RgbModels.NtscSmpteC.RgbConfiguration;
+    public static RgbConfiguration Ntsc525 => field ??= RgbModels.Ntsc525.RgbConfiguration;
+    public static RgbConfiguration Secam => field ??= RgbModels.Secam.RgbConfiguration;
+    public static RgbConfiguration Secam625 => field ??= RgbModels.Secam625.RgbConfiguration;
     
     public Chromaticity ChromaticityR { get; }
     public Chromaticity ChromaticityG { get; }

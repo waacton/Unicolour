@@ -484,10 +484,10 @@ public static class RgbModels
      * ========================================
      */
     
-    private static readonly WhitePoint D65 = Illuminant.D65.GetWhitePoint(Observer.Degree2);
-    private static readonly WhitePoint D50 = Illuminant.D50.GetWhitePoint(Observer.Degree2);
-    private static readonly WhitePoint C = Illuminant.C.GetWhitePoint(Observer.Degree2);
-    private static readonly WhitePoint Aces = new(0.32168, 0.33767);
+    private static WhitePoint D65 => field ??= Illuminant.D65.GetWhitePoint(Observer.Degree2);
+    private static WhitePoint D50 => field ??= Illuminant.D50.GetWhitePoint(Observer.Degree2);
+    private static WhitePoint C => field ??= Illuminant.C.GetWhitePoint(Observer.Degree2);
+    private static WhitePoint Aces => field ??= new(0.32168, 0.33767);
     
     private static class Rec470SystemNotM
     {

@@ -2,8 +2,8 @@
 
 public class XyzConfiguration
 {
-    public static readonly XyzConfiguration D65 = new(Illuminant.D65, Observer.Degree2, nameof(D65));
-    public static readonly XyzConfiguration D50 = new(Illuminant.D50, Observer.Degree2, nameof(D50));
+    public static XyzConfiguration D65 => field ??= new(Illuminant.D65, Observer.Degree2, nameof(D65));
+    public static XyzConfiguration D50 => field ??= new(Illuminant.D50, Observer.Degree2, nameof(D50));
     
     public WhitePoint WhitePoint { get; }
     internal Illuminant? Illuminant { get; }

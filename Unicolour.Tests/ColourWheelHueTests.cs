@@ -70,11 +70,12 @@ public class ColourWheelHueTests
     [Test]
     public void Tint([ValueSource(typeof(TestUtils), nameof(TestUtils.AllColourSpaces))] ColourSpace colourSpace)
     {
+        var white = new Unicolour(ColourSpace.Xyy, 1);
         var reference = StandardRgb.Red;
         var colourWheel = ColourWheel.From(colourSpace, reference);
         double[] weights = [-1, -0.5, 0, 0.5, 1];
         var colours = weights.Select(x => colourWheel.Tint(180, x)).ToArray();
-        var deltas = colours.Select(x => x.Difference(StandardRgb.White, DeltaE.Ciede2000)).ToArray();
+        var deltas = colours.Select(x => x.Difference(white, DeltaE.Ciede2000)).ToArray();
         
         if (!colours[0].GetTriplet(colourSpace).HasHueComponent)
         {
@@ -102,11 +103,12 @@ public class ColourWheelHueTests
     [Test]
     public void Shade([ValueSource(typeof(TestUtils), nameof(TestUtils.AllColourSpaces))] ColourSpace colourSpace)
     {
+        var black = new Unicolour(ColourSpace.Xyy, 0);
         var reference = StandardRgb.Red;
         var colourWheel = ColourWheel.From(colourSpace, reference);
         double[] weights = [-1, -0.5, 0, 0.5, 1];
         var colours = weights.Select(x => colourWheel.Shade(180, x)).ToArray();
-        var deltas = colours.Select(x => x.Difference(StandardRgb.Black, DeltaE.Ciede2000)).ToArray();
+        var deltas = colours.Select(x => x.Difference(black, DeltaE.Ciede2000)).ToArray();
         
         if (!colours[0].GetTriplet(colourSpace).HasHueComponent)
         {
@@ -134,11 +136,12 @@ public class ColourWheelHueTests
     [Test]
     public void Tone([ValueSource(typeof(TestUtils), nameof(TestUtils.AllColourSpaces))] ColourSpace colourSpace)
     {
+        var grey = new Unicolour(ColourSpace.Xyy, 0.5);
         var reference = StandardRgb.Red;
         var colourWheel = ColourWheel.From(colourSpace, reference);
-        double[] weights = [-1, -0.5, 0, 0.5, 1];
+        double[] weights = [0, 0.25, 0.5, 0.75, 1];
         var colours = weights.Select(x => colourWheel.Tone(180, x)).ToArray();
-        var deltas = colours.Select(x => x.Difference(StandardRgb.White, DeltaE.Ciede2000)).ToArray();
+        var deltas = colours.Select(x => x.Difference(grey, DeltaE.Ciede2000)).ToArray();
         
         if (!colours[0].GetTriplet(colourSpace).HasHueComponent)
         {

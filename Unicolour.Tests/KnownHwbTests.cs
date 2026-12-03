@@ -11,36 +11,31 @@ public class KnownHwbTests
     [Test]
     public void Red()
     {
-        var red = StandardRgb.Red;
-        TestUtils.AssertColour(red, new Hwb(0, 0.0, 0.0), Tolerance);
+        TestUtils.AssertColour(StandardRgb.Red, new Hwb(0, 0.0, 0.0), Tolerance);
     }
     
     [Test]
     public void Green()
     {
-        var green = StandardRgb.Green;
-        TestUtils.AssertColour(green, new Hwb(120, 0.0, 0.0), Tolerance);
+        TestUtils.AssertColour(StandardRgb.Green, new Hwb(120, 0.0, 0.0), Tolerance);
     }
     
     [Test]
     public void Blue()
     {
-        var blue = StandardRgb.Blue;
-        TestUtils.AssertColour(blue, new Hwb(240, 0.0, 0.0), Tolerance);
+        TestUtils.AssertColour(StandardRgb.Blue, new Hwb(240, 0.0, 0.0), Tolerance);
     }
     
     [Test]
     public void Black()
     {
-        var black = StandardRgb.Black;
-        TestUtils.AssertColour(black, new Hwb(0, 0.0, 1.0), Tolerance);
+        TestUtils.AssertColour(StandardRgb.Black, new Hwb(0, 0.0, 1.0), Tolerance);
     }
     
     [Test]
     public void White()
     {
-        var white = StandardRgb.White;
-        TestUtils.AssertColour(white, new Hwb(0, 1.0, 0.0), Tolerance);
+        TestUtils.AssertColour(StandardRgb.White, new Hwb(0, 1.0, 0.0), Tolerance);
     }
     
     [Test]

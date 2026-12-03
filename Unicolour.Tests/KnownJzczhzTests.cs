@@ -11,22 +11,19 @@ public class KnownJzczhzTests
     [Test]
     public void Red()
     {
-        var red = StandardRgb.Red;
-        TestUtils.AssertColour(red, new Jzczhz(0.13438, 0.16252, 43.502), Tolerance);
+        TestUtils.AssertColour(StandardRgb.Red, new Jzczhz(0.13438, 0.16252, 43.502), Tolerance);
     }
     
     [Test]
     public void Green()
     {
-        var green = StandardRgb.Green;
-        TestUtils.AssertColour(green, new Jzczhz(0.17681, 0.1614, 132.5), Tolerance);
+        TestUtils.AssertColour(StandardRgb.Green, new Jzczhz(0.17681, 0.1614, 132.5), Tolerance);
     }
     
     [Test]
     public void Blue()
     {
-        var blue = StandardRgb.Blue;
-        TestUtils.AssertColour(blue, new Jzczhz(0.09577, 0.19029, 257.61), Tolerance);
+        TestUtils.AssertColour(StandardRgb.Blue, new Jzczhz(0.09577, 0.19029, 257.61), Tolerance);
     }
     
     [Test]

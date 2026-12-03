@@ -24,232 +24,278 @@ public class DifferenceTests
             ReferenceSamplePairs.Add((reference, sample));
         }
     }
-
-    [TestCase(nameof(StandardRgb.Black), nameof(StandardRgb.White), 100.000000)]
-    [TestCase(nameof(StandardRgb.Red), nameof(StandardRgb.Green), 170.565257)]
-    [TestCase(nameof(StandardRgb.Green), nameof(StandardRgb.Blue), 258.682686)]
-    [TestCase(nameof(StandardRgb.Blue), nameof(StandardRgb.Red), 176.314083)]
-    [TestCase(nameof(StandardRgb.White), nameof(StandardRgb.Black), 100.000000)]
-    [TestCase(nameof(StandardRgb.Green), nameof(StandardRgb.Red), 170.565257)]
-    [TestCase(nameof(StandardRgb.Blue), nameof(StandardRgb.Green), 258.682686)]
-    [TestCase(nameof(StandardRgb.Red), nameof(StandardRgb.Blue), 176.314083)]
-    [TestCase(nameof(StandardRgb.DeepPink), nameof(StandardRgb.DeepPink), 0)]
-    public void Cie76(string referenceName, string sampleName, double expectedDelta)
+    
+    private static readonly TestCaseData[] Cie76TestData =
+    [
+        new TestCaseData(StandardRgb.Black, StandardRgb.White, 100.000000).SetName("Black · White"),
+        new TestCaseData(StandardRgb.Red, StandardRgb.Green, 170.565257).SetName("Red · Green"),
+        new TestCaseData(StandardRgb.Green, StandardRgb.Blue, 258.682686).SetName("Green · Blue"),
+        new TestCaseData(StandardRgb.Blue, StandardRgb.Red, 176.314083).SetName("Blue · Red"),
+        new TestCaseData(StandardRgb.White, StandardRgb.Black, 100.000000).SetName("White · Black"),
+        new TestCaseData(StandardRgb.Green, StandardRgb.Red, 170.565257).SetName("Green · Red"),
+        new TestCaseData(StandardRgb.Blue, StandardRgb.Green, 258.682686).SetName("Blue · Green"),
+        new TestCaseData(StandardRgb.Red, StandardRgb.Blue, 176.314083).SetName("Red · Blue"),
+        new TestCaseData(StandardRgb.DeepPink, StandardRgb.DeepPink, 0).SetName("Deep Pink · Deep Pink")
+    ];
+    
+    [TestCaseSource(nameof(Cie76TestData))]
+    public void Cie76(Unicolour reference, Unicolour sample, double expectedDelta)
     {
-        var reference = StandardRgb.Lookup[referenceName];
-        var sample = StandardRgb.Lookup[sampleName];
         var delta = reference.Difference(sample, DeltaE.Cie76);
         Assert.That(delta, Is.EqualTo(expectedDelta).Within(Tolerance));
     }
 
     // ΔE94 is not symmetric
-    [TestCase(nameof(StandardRgb.Black), nameof(StandardRgb.White), 100.000000)]
-    [TestCase(nameof(StandardRgb.Red), nameof(StandardRgb.Green), 73.430410)]
-    [TestCase(nameof(StandardRgb.Green), nameof(StandardRgb.Blue), 105.90500)]
-    [TestCase(nameof(StandardRgb.Blue), nameof(StandardRgb.Red), 61.242091)]
-    [TestCase(nameof(StandardRgb.White), nameof(StandardRgb.Black), 100.000000)]
-    [TestCase(nameof(StandardRgb.Green), nameof(StandardRgb.Red), 68.800069)]
-    [TestCase(nameof(StandardRgb.Blue), nameof(StandardRgb.Green), 100.577051)]
-    [TestCase(nameof(StandardRgb.Red), nameof(StandardRgb.Blue), 70.580743)]
-    [TestCase(nameof(StandardRgb.DeepPink), nameof(StandardRgb.DeepPink), 0)]
-    public void Cie94Graphics(string referenceName, string sampleName, double expectedDelta)
+    private static readonly TestCaseData[] Cie94GraphicsTestData =
+    [
+        new TestCaseData(StandardRgb.Black, StandardRgb.White, 100.000000).SetName("Black · White"),
+        new TestCaseData(StandardRgb.Red, StandardRgb.Green, 73.430410).SetName("Red · Green"),
+        new TestCaseData(StandardRgb.Green, StandardRgb.Blue, 105.90500).SetName("Green · Blue"),
+        new TestCaseData(StandardRgb.Blue, StandardRgb.Red, 61.242091).SetName("Blue · Red"),
+        new TestCaseData(StandardRgb.White, StandardRgb.Black, 100.000000).SetName("White · Black"),
+        new TestCaseData(StandardRgb.Green, StandardRgb.Red, 68.800069).SetName("Green · Red"),
+        new TestCaseData(StandardRgb.Blue, StandardRgb.Green, 100.577051).SetName("Blue · Green"),
+        new TestCaseData(StandardRgb.Red, StandardRgb.Blue, 70.580743).SetName("Red · Blue"),
+        new TestCaseData(StandardRgb.DeepPink, StandardRgb.DeepPink, 0).SetName("Deep Pink · Deep Pink")
+    ];
+    
+    [TestCaseSource(nameof(Cie94GraphicsTestData))]
+    public void Cie94Graphics(Unicolour reference, Unicolour sample, double expectedDelta)
     {
-        var reference = StandardRgb.Lookup[referenceName];
-        var sample = StandardRgb.Lookup[sampleName];
         var delta = reference.Difference(sample, DeltaE.Cie94);
         Assert.That(delta, Is.EqualTo(expectedDelta).Within(0.0005));
     }
-
+    
     // ΔE94 is not symmetric
-    [TestCase(nameof(StandardRgb.Black), nameof(StandardRgb.White), 50.000000)]
-    [TestCase(nameof(StandardRgb.Red), nameof(StandardRgb.Green), 69.731867)]
-    [TestCase(nameof(StandardRgb.Green), nameof(StandardRgb.Blue), 98.259347)]
-    [TestCase(nameof(StandardRgb.Blue), nameof(StandardRgb.Red), 61.104684)]
-    [TestCase(nameof(StandardRgb.White), nameof(StandardRgb.Black), 50.000000)]
-    [TestCase(nameof(StandardRgb.Green), nameof(StandardRgb.Red), 64.530477)]
-    [TestCase(nameof(StandardRgb.Blue), nameof(StandardRgb.Green), 92.093048)]
-    [TestCase(nameof(StandardRgb.Red), nameof(StandardRgb.Blue), 71.003011)]
-    [TestCase(nameof(StandardRgb.DeepPink), nameof(StandardRgb.DeepPink), 0)]
-    public void Cie94Textiles(string referenceName, string sampleName, double expectedDelta)
+    private static readonly TestCaseData[] Cie94TextilesTestData =
+    [
+        new TestCaseData(StandardRgb.Black, StandardRgb.White, 50.000000).SetName("Black · White"),
+        new TestCaseData(StandardRgb.Red, StandardRgb.Green, 69.731867).SetName("Red · Green"),
+        new TestCaseData(StandardRgb.Green, StandardRgb.Blue, 98.259347).SetName("Green · Blue"),
+        new TestCaseData(StandardRgb.Blue, StandardRgb.Red, 61.104684).SetName("Blue · Red"),
+        new TestCaseData(StandardRgb.White, StandardRgb.Black, 50.000000).SetName("White · Black"),
+        new TestCaseData(StandardRgb.Green, StandardRgb.Red, 64.530477).SetName("Green · Red"),
+        new TestCaseData(StandardRgb.Blue, StandardRgb.Green, 92.093048).SetName("Blue · Green"),
+        new TestCaseData(StandardRgb.Red, StandardRgb.Blue, 71.003011).SetName("Red · Blue"),
+        new TestCaseData(StandardRgb.DeepPink, StandardRgb.DeepPink, 0).SetName("Deep Pink · Deep Pink")
+    ];
+    
+    [TestCaseSource(nameof(Cie94TextilesTestData))]
+    public void Cie94Textiles(Unicolour reference, Unicolour sample, double expectedDelta)
     {
-        var reference = StandardRgb.Lookup[referenceName];
-        var sample = StandardRgb.Lookup[sampleName];
         var delta = reference.Difference(sample, DeltaE.Cie94Textiles);
         Assert.That(delta, Is.EqualTo(expectedDelta).Within(Tolerance));
     }
 
     // apparently not symmetric, according to http://www.brucelindbloom.com/ColorDifferenceCalcHelp.html
     // but I've not come across an asymmetric pair after testing millions of random colours
-    [TestCase(nameof(StandardRgb.Black), nameof(StandardRgb.White), 100.000000)]
-    [TestCase(nameof(StandardRgb.Red), nameof(StandardRgb.Green), 86.608245)]
-    [TestCase(nameof(StandardRgb.Green), nameof(StandardRgb.Blue), 83.185881)]
-    [TestCase(nameof(StandardRgb.Blue), nameof(StandardRgb.Red), 52.881375)]
-    [TestCase(nameof(StandardRgb.White), nameof(StandardRgb.Black), 100.000000)]
-    [TestCase(nameof(StandardRgb.Green), nameof(StandardRgb.Red), 86.608245)]
-    [TestCase(nameof(StandardRgb.Blue), nameof(StandardRgb.Green), 83.185881)]
-    [TestCase(nameof(StandardRgb.Red), nameof(StandardRgb.Blue), 52.881375)]
-    [TestCase(nameof(StandardRgb.DeepPink), nameof(StandardRgb.DeepPink), 0)]
-    public void Ciede2000(string referenceName, string sampleName, double expectedDelta)
+    private static readonly TestCaseData[] Ciede2000TestData =
+    [
+        new TestCaseData(StandardRgb.Black, StandardRgb.White, 100.000000).SetName("Black · White"),
+        new TestCaseData(StandardRgb.Red, StandardRgb.Green, 86.608245).SetName("Red · Green"),
+        new TestCaseData(StandardRgb.Green, StandardRgb.Blue, 83.185881).SetName("Green · Blue"),
+        new TestCaseData(StandardRgb.Blue, StandardRgb.Red, 52.881375).SetName("Blue · Red"),
+        new TestCaseData(StandardRgb.White, StandardRgb.Black, 100.000000).SetName("White · Black"),
+        new TestCaseData(StandardRgb.Green, StandardRgb.Red, 86.608245).SetName("Green · Red"),
+        new TestCaseData(StandardRgb.Blue, StandardRgb.Green, 83.185881).SetName("Blue · Green"),
+        new TestCaseData(StandardRgb.Red, StandardRgb.Blue, 52.881375).SetName("Red · Blue"),
+        new TestCaseData(StandardRgb.DeepPink, StandardRgb.DeepPink, 0).SetName("Deep Pink · Deep Pink"),
+        
+        // https://github.com/waacton/Unicolour/issues/14
+        new TestCaseData(new Unicolour(ColourSpace.Lab, 50, 10, 0), new Unicolour(ColourSpace.Lab, 50, 12, 0), 1.702934).SetName("LAB small difference")
+    ];
+
+    [TestCaseSource(nameof(Ciede2000TestData))]
+    public void Ciede2000(Unicolour reference, Unicolour sample, double expectedDelta)
     {
-        var reference = StandardRgb.Lookup[referenceName];
-        var sample = StandardRgb.Lookup[sampleName];
         var delta = reference.Difference(sample, DeltaE.Ciede2000);
         Assert.That(delta, Is.EqualTo(expectedDelta).Within(Tolerance));
     }
     
     // Cmc is not symmetric
-    [TestCase(nameof(StandardRgb.Black), nameof(StandardRgb.White), 195.694716)]
-    [TestCase(nameof(StandardRgb.Red), nameof(StandardRgb.Green), 108.449110)]
-    [TestCase(nameof(StandardRgb.Green), nameof(StandardRgb.Blue), 100.565250)]
-    [TestCase(nameof(StandardRgb.Blue), nameof(StandardRgb.Red), 76.450069)]
-    [TestCase(nameof(StandardRgb.White), nameof(StandardRgb.Black), 67.480171)]
-    [TestCase(nameof(StandardRgb.Green), nameof(StandardRgb.Red), 65.837219)]
-    [TestCase(nameof(StandardRgb.Blue), nameof(StandardRgb.Green), 124.001222)]
-    [TestCase(nameof(StandardRgb.Red), nameof(StandardRgb.Blue), 109.761942)]
-    [TestCase(nameof(StandardRgb.DeepPink), nameof(StandardRgb.DeepPink), 0)]
-    public void CmcAcceptability(string referenceName, string sampleName, double expectedDelta)
+    private static readonly TestCaseData[] CmcAcceptabilityTestData =
+    [
+        new TestCaseData(StandardRgb.Black, StandardRgb.White, 195.694716).SetName("Black · White"),
+        new TestCaseData(StandardRgb.Red, StandardRgb.Green, 108.449110).SetName("Red · Green"),
+        new TestCaseData(StandardRgb.Green, StandardRgb.Blue, 100.565250).SetName("Green · Blue"),
+        new TestCaseData(StandardRgb.Blue, StandardRgb.Red, 76.450069).SetName("Blue · Red"),
+        new TestCaseData(StandardRgb.White, StandardRgb.Black, 67.480171).SetName("White · Black"),
+        new TestCaseData(StandardRgb.Green, StandardRgb.Red, 65.837219).SetName("Green · Red"),
+        new TestCaseData(StandardRgb.Blue, StandardRgb.Green, 124.001222).SetName("Blue · Green"),
+        new TestCaseData(StandardRgb.Red, StandardRgb.Blue, 109.761942).SetName("Red · Blue"),
+        new TestCaseData(StandardRgb.DeepPink, StandardRgb.DeepPink, 0).SetName("Deep Pink · Deep Pink")
+    ];
+    
+    [TestCaseSource(nameof(CmcAcceptabilityTestData))]
+    public void CmcAcceptability(Unicolour reference, Unicolour sample, double expectedDelta)
     {
-        var reference = StandardRgb.Lookup[referenceName];
-        var sample = StandardRgb.Lookup[sampleName];
         var delta = reference.Difference(sample, DeltaE.CmcAcceptability);
         Assert.That(delta, Is.EqualTo(expectedDelta).Within(Tolerance));
     }
     
     // Cmc is not symmetric
-    [TestCase(nameof(StandardRgb.Black), nameof(StandardRgb.White), 97.847358)]
-    [TestCase(nameof(StandardRgb.Red), nameof(StandardRgb.Green), 105.146203)]
-    [TestCase(nameof(StandardRgb.Green), nameof(StandardRgb.Blue), 94.630593)]
-    [TestCase(nameof(StandardRgb.Blue), nameof(StandardRgb.Red), 73.359104)]
-    [TestCase(nameof(StandardRgb.White), nameof(StandardRgb.Black), 33.740085)]
-    [TestCase(nameof(StandardRgb.Green), nameof(StandardRgb.Red), 62.338288)]
-    [TestCase(nameof(StandardRgb.Blue), nameof(StandardRgb.Green), 110.145001)]
-    [TestCase(nameof(StandardRgb.Red), nameof(StandardRgb.Blue), 108.570712)]
-    [TestCase(nameof(StandardRgb.DeepPink), nameof(StandardRgb.DeepPink), 0)]
-    public void CmcPerceptibility(string referenceName, string sampleName, double expectedDelta)
+    private static readonly TestCaseData[] CmcPerceptibilityTestData =
+    [
+        new TestCaseData(StandardRgb.Black, StandardRgb.White, 97.847358).SetName("Black · White"),
+        new TestCaseData(StandardRgb.Red, StandardRgb.Green, 105.146203).SetName("Red · Green"),
+        new TestCaseData(StandardRgb.Green, StandardRgb.Blue, 94.630593).SetName("Green · Blue"),
+        new TestCaseData(StandardRgb.Blue, StandardRgb.Red, 73.359104).SetName("Blue · Red"),
+        new TestCaseData(StandardRgb.White, StandardRgb.Black, 33.740085).SetName("White · Black"),
+        new TestCaseData(StandardRgb.Green, StandardRgb.Red, 62.338288).SetName("Green · Red"),
+        new TestCaseData(StandardRgb.Blue, StandardRgb.Green, 110.145001).SetName("Blue · Green"),
+        new TestCaseData(StandardRgb.Red, StandardRgb.Blue, 108.570712).SetName("Red · Blue"),
+        new TestCaseData(StandardRgb.DeepPink, StandardRgb.DeepPink, 0).SetName("Deep Pink · Deep Pink")
+    ];
+    
+    [TestCaseSource(nameof(CmcPerceptibilityTestData))]
+    public void CmcPerceptibility(Unicolour reference, Unicolour sample, double expectedDelta)
     {
-        var reference = StandardRgb.Lookup[referenceName];
-        var sample = StandardRgb.Lookup[sampleName];
         var delta = reference.Difference(sample, DeltaE.CmcPerceptibility);
         Assert.That(delta, Is.EqualTo(expectedDelta).Within(Tolerance));
     }
     
     // assumes white luminance of 100
-    [TestCase(nameof(StandardRgb.Black), nameof(StandardRgb.White), 365.816926)]
-    [TestCase(nameof(StandardRgb.Red), nameof(StandardRgb.Green), 239.982435)]
-    [TestCase(nameof(StandardRgb.Green), nameof(StandardRgb.Blue), 234.838743)]
-    [TestCase(nameof(StandardRgb.Blue), nameof(StandardRgb.Red), 322.659678)]
-    [TestCase(nameof(StandardRgb.White), nameof(StandardRgb.Black), 365.816926)]
-    [TestCase(nameof(StandardRgb.Green), nameof(StandardRgb.Red), 239.982435)]
-    [TestCase(nameof(StandardRgb.Blue), nameof(StandardRgb.Green), 234.838743)]
-    [TestCase(nameof(StandardRgb.Red), nameof(StandardRgb.Blue), 322.659678)]
-    [TestCase(nameof(StandardRgb.DeepPink), nameof(StandardRgb.DeepPink), 0)]
-    public void Itp(string referenceName, string sampleName, double expectedDelta)
+    private static readonly TestCaseData[] ItpTestData =
+    [
+        new TestCaseData(StandardRgb.Black, StandardRgb.White, 365.816926).SetName("Black · White"),
+        new TestCaseData(StandardRgb.Red, StandardRgb.Green, 239.982435).SetName("Red · Green"),
+        new TestCaseData(StandardRgb.Green, StandardRgb.Blue, 234.838743).SetName("Green · Blue"),
+        new TestCaseData(StandardRgb.Blue, StandardRgb.Red, 322.659678).SetName("Blue · Red"),
+        new TestCaseData(StandardRgb.White, StandardRgb.Black, 365.816926).SetName("White · Black"),
+        new TestCaseData(StandardRgb.Green, StandardRgb.Red, 239.982435).SetName("Green · Red"),
+        new TestCaseData(StandardRgb.Blue, StandardRgb.Green, 234.838743).SetName("Blue · Green"),
+        new TestCaseData(StandardRgb.Red, StandardRgb.Blue, 322.659678).SetName("Red · Blue"),
+        new TestCaseData(StandardRgb.DeepPink, StandardRgb.DeepPink, 0).SetName("Deep Pink · Deep Pink")
+    ];
+    
+    [TestCaseSource(nameof(ItpTestData))]
+    public void Itp(Unicolour reference, Unicolour sample, double expectedDelta)
     {
-        var reference = StandardRgb.Lookup[referenceName].ConvertToConfiguration(SdrConfig);
-        var sample = StandardRgb.Lookup[sampleName].ConvertToConfiguration(SdrConfig);
+        reference = reference.ConvertToConfiguration(SdrConfig);
+        sample = sample.ConvertToConfiguration(SdrConfig);
         var delta = reference.Difference(sample, DeltaE.Itp);
         Assert.That(delta, Is.EqualTo(expectedDelta).Within(Tolerance));
     }
     
     // assumes white luminance of 100
-    [TestCase(nameof(StandardRgb.Black), nameof(StandardRgb.White), 0.167174)]
-    [TestCase(nameof(StandardRgb.Red), nameof(StandardRgb.Green), 0.195524)]
-    [TestCase(nameof(StandardRgb.Green), nameof(StandardRgb.Blue), 0.271571)]
-    [TestCase(nameof(StandardRgb.Blue), nameof(StandardRgb.Red), 0.281457)]
-    [TestCase(nameof(StandardRgb.White), nameof(StandardRgb.Black), 0.167174)]
-    [TestCase(nameof(StandardRgb.Green), nameof(StandardRgb.Red), 0.195524)]
-    [TestCase(nameof(StandardRgb.Blue), nameof(StandardRgb.Green), 0.271571)]
-    [TestCase(nameof(StandardRgb.Red), nameof(StandardRgb.Blue), 0.281457)]
-    [TestCase(nameof(StandardRgb.DeepPink), nameof(StandardRgb.DeepPink), 0)]
-    public void Z(string referenceName, string sampleName, double expectedDelta)
+    private static readonly TestCaseData[] ZTestData =
+    [
+        new TestCaseData(StandardRgb.Black, StandardRgb.White, 0.167174).SetName("Black · White"),
+        new TestCaseData(StandardRgb.Red, StandardRgb.Green, 0.195524).SetName("Red · Green"),
+        new TestCaseData(StandardRgb.Green, StandardRgb.Blue, 0.271571).SetName("Green · Blue"),
+        new TestCaseData(StandardRgb.Blue, StandardRgb.Red, 0.281457).SetName("Blue · Red"),
+        new TestCaseData(StandardRgb.White, StandardRgb.Black, 0.167174).SetName("White · Black"),
+        new TestCaseData(StandardRgb.Green, StandardRgb.Red, 0.195524).SetName("Green · Red"),
+        new TestCaseData(StandardRgb.Blue, StandardRgb.Green, 0.271571).SetName("Blue · Green"),
+        new TestCaseData(StandardRgb.Red, StandardRgb.Blue, 0.281457).SetName("Red · Blue"),
+        new TestCaseData(StandardRgb.DeepPink, StandardRgb.DeepPink, 0).SetName("Deep Pink · Deep Pink")
+    ];
+    
+    [TestCaseSource(nameof(ZTestData))]
+    public void Z(Unicolour reference, Unicolour sample, double expectedDelta)
     {
-        var reference = StandardRgb.Lookup[referenceName].ConvertToConfiguration(SdrConfig);
-        var sample = StandardRgb.Lookup[sampleName].ConvertToConfiguration(SdrConfig);
+        reference = reference.ConvertToConfiguration(SdrConfig);
+        sample = sample.ConvertToConfiguration(SdrConfig);
         var delta = reference.Difference(sample, DeltaE.Z);
         Assert.That(delta, Is.EqualTo(expectedDelta).Within(Tolerance));
     }
 
-    [TestCase(nameof(StandardRgb.Black), nameof(StandardRgb.White), 100.000000)]
-    [TestCase(nameof(StandardRgb.Red), nameof(StandardRgb.Green), 201.534889)]
-    [TestCase(nameof(StandardRgb.Green), nameof(StandardRgb.Blue), 308.110214)]
-    [TestCase(nameof(StandardRgb.Blue), nameof(StandardRgb.Red), 196.009473)]
-    [TestCase(nameof(StandardRgb.White), nameof(StandardRgb.Black), 100.000000)]
-    [TestCase(nameof(StandardRgb.Green), nameof(StandardRgb.Red), 201.534889)]
-    [TestCase(nameof(StandardRgb.Blue), nameof(StandardRgb.Green), 308.110214)]
-    [TestCase(nameof(StandardRgb.Red), nameof(StandardRgb.Blue), 196.009473)]
-    [TestCase(nameof(StandardRgb.DeepPink), nameof(StandardRgb.DeepPink), 0)]
-    public void Hyab(string referenceName, string sampleName, double expectedDelta)
+    private static readonly TestCaseData[] HyabTestData =
+    [
+        new TestCaseData(StandardRgb.Black, StandardRgb.White, 100.000000).SetName("Black · White"),
+        new TestCaseData(StandardRgb.Red, StandardRgb.Green, 201.534889).SetName("Red · Green"),
+        new TestCaseData(StandardRgb.Green, StandardRgb.Blue, 308.110214).SetName("Green · Blue"),
+        new TestCaseData(StandardRgb.Blue, StandardRgb.Red, 196.009473).SetName("Blue · Red"),
+        new TestCaseData(StandardRgb.White, StandardRgb.Black, 100.000000).SetName("White · Black"),
+        new TestCaseData(StandardRgb.Green, StandardRgb.Red, 201.534889).SetName("Green · Red"),
+        new TestCaseData(StandardRgb.Blue, StandardRgb.Green, 308.110214).SetName("Blue · Green"),
+        new TestCaseData(StandardRgb.Red, StandardRgb.Blue, 196.009473).SetName("Red · Blue"),
+        new TestCaseData(StandardRgb.DeepPink, StandardRgb.DeepPink, 0).SetName("Deep Pink · Deep Pink")
+    ];
+    
+    [TestCaseSource(nameof(HyabTestData))]
+    public void Hyab(Unicolour reference, Unicolour sample, double expectedDelta)
     {
-        var reference = StandardRgb.Lookup[referenceName];
-        var sample = StandardRgb.Lookup[sampleName];
         var delta = reference.Difference(sample, DeltaE.Hyab);
         Assert.That(delta, Is.EqualTo(expectedDelta).Within(Tolerance));
     }
     
-    [TestCase(nameof(StandardRgb.Black), nameof(StandardRgb.White), 1.000000)]
-    [TestCase(nameof(StandardRgb.Red), nameof(StandardRgb.Green), 0.519813)]
-    [TestCase(nameof(StandardRgb.Green), nameof(StandardRgb.Blue), 0.673372)]
-    [TestCase(nameof(StandardRgb.Blue), nameof(StandardRgb.Red), 0.537090)]
-    [TestCase(nameof(StandardRgb.White), nameof(StandardRgb.Black), 1.000000)]
-    [TestCase(nameof(StandardRgb.Green), nameof(StandardRgb.Red), 0.519813)]
-    [TestCase(nameof(StandardRgb.Blue), nameof(StandardRgb.Green), 0.673372)]
-    [TestCase(nameof(StandardRgb.Red), nameof(StandardRgb.Blue), 0.537090)]
-    [TestCase(nameof(StandardRgb.DeepPink), nameof(StandardRgb.DeepPink), 0)]
-    public void Ok(string referenceName, string sampleName, double expectedDelta)
+    private static readonly TestCaseData[] OkTestData =
+    [
+        new TestCaseData(StandardRgb.Black, StandardRgb.White, 1.000000).SetName("Black · White"),
+        new TestCaseData(StandardRgb.Red, StandardRgb.Green, 0.519813).SetName("Red · Green"),
+        new TestCaseData(StandardRgb.Green, StandardRgb.Blue, 0.673372).SetName("Green · Blue"),
+        new TestCaseData(StandardRgb.Blue, StandardRgb.Red, 0.537090).SetName("Blue · Red"),
+        new TestCaseData(StandardRgb.White, StandardRgb.Black, 1.000000).SetName("White · Black"),
+        new TestCaseData(StandardRgb.Green, StandardRgb.Red, 0.519813).SetName("Green · Red"),
+        new TestCaseData(StandardRgb.Blue, StandardRgb.Green, 0.673372).SetName("Blue · Green"),
+        new TestCaseData(StandardRgb.Red, StandardRgb.Blue, 0.537090).SetName("Red · Blue"),
+        new TestCaseData(StandardRgb.DeepPink, StandardRgb.DeepPink, 0).SetName("Deep Pink · Deep Pink")
+    ];
+    
+    [TestCaseSource(nameof(OkTestData))]
+    public void Ok(Unicolour reference, Unicolour sample, double expectedDelta)
     {
-        var reference = StandardRgb.Lookup[referenceName];
-        var sample = StandardRgb.Lookup[sampleName];
         var delta = reference.Difference(sample, DeltaE.Ok);
         Assert.That(delta, Is.EqualTo(expectedDelta).Within(Tolerance));
     }
     
-    [TestCase(nameof(StandardRgb.Black), nameof(StandardRgb.White), 1.000000)]
-    [TestCase(nameof(StandardRgb.Red), nameof(StandardRgb.Green), 0.954043)]
-    [TestCase(nameof(StandardRgb.Green), nameof(StandardRgb.Blue), 1.139506)]
-    [TestCase(nameof(StandardRgb.Blue), nameof(StandardRgb.Red), 1.030046)]
-    [TestCase(nameof(StandardRgb.White), nameof(StandardRgb.Black), 1.000000)]
-    [TestCase(nameof(StandardRgb.Green), nameof(StandardRgb.Red), 0.954043)]
-    [TestCase(nameof(StandardRgb.Blue), nameof(StandardRgb.Green), 1.139506)]
-    [TestCase(nameof(StandardRgb.Red), nameof(StandardRgb.Blue), 1.030046)]
-    [TestCase(nameof(StandardRgb.DeepPink), nameof(StandardRgb.DeepPink), 0)]
-    public void Ok2(string referenceName, string sampleName, double expectedDelta)
+    private static readonly TestCaseData[] Ok2TestData =
+    [
+        new TestCaseData(StandardRgb.Black, StandardRgb.White, 1.000000).SetName("Black · White"),
+        new TestCaseData(StandardRgb.Red, StandardRgb.Green, 0.954043).SetName("Red · Green"),
+        new TestCaseData(StandardRgb.Green, StandardRgb.Blue, 1.139506).SetName("Green · Blue"),
+        new TestCaseData(StandardRgb.Blue, StandardRgb.Red, 1.030046).SetName("Blue · Red"),
+        new TestCaseData(StandardRgb.White, StandardRgb.Black, 1.000000).SetName("White · Black"),
+        new TestCaseData(StandardRgb.Green, StandardRgb.Red, 0.954043).SetName("Green · Red"),
+        new TestCaseData(StandardRgb.Blue, StandardRgb.Green, 1.139506).SetName("Blue · Green"),
+        new TestCaseData(StandardRgb.Red, StandardRgb.Blue, 1.030046).SetName("Red · Blue"),
+        new TestCaseData(StandardRgb.DeepPink, StandardRgb.DeepPink, 0).SetName("Deep Pink · Deep Pink")
+    ];
+    
+    [TestCaseSource(nameof(Ok2TestData))]
+    public void Ok2(Unicolour reference, Unicolour sample, double expectedDelta)
     {
-        var reference = StandardRgb.Lookup[referenceName];
-        var sample = StandardRgb.Lookup[sampleName];
         var delta = reference.Difference(sample, DeltaE.Ok2);
         Assert.That(delta, Is.EqualTo(expectedDelta).Within(Tolerance));
     }
     
-    [TestCase(nameof(StandardRgb.Black), nameof(StandardRgb.White), 100.024844)]
-    [TestCase(nameof(StandardRgb.Red), nameof(StandardRgb.Green), 76.105436)]
-    [TestCase(nameof(StandardRgb.Green), nameof(StandardRgb.Blue), 92.321874)]
-    [TestCase(nameof(StandardRgb.Blue), nameof(StandardRgb.Red), 84.119853)]
-    [TestCase(nameof(StandardRgb.White), nameof(StandardRgb.Black), 100.024844)]
-    [TestCase(nameof(StandardRgb.Green), nameof(StandardRgb.Red), 76.105436)]
-    [TestCase(nameof(StandardRgb.Blue), nameof(StandardRgb.Green), 92.321874)]
-    [TestCase(nameof(StandardRgb.Red), nameof(StandardRgb.Blue), 84.119853)]
-    [TestCase(nameof(StandardRgb.DeepPink), nameof(StandardRgb.DeepPink), 0)]
-    public void Cam02(string referenceName, string sampleName, double expectedDelta)
+    private static readonly TestCaseData[] Cam02TestData =
+    [
+        new TestCaseData(StandardRgb.Black, StandardRgb.White, 100.024844).SetName("Black · White"),
+        new TestCaseData(StandardRgb.Red, StandardRgb.Green, 76.105436).SetName("Red · Green"),
+        new TestCaseData(StandardRgb.Green, StandardRgb.Blue, 92.321874).SetName("Green · Blue"),
+        new TestCaseData(StandardRgb.Blue, StandardRgb.Red, 84.119853).SetName("Blue · Red"),
+        new TestCaseData(StandardRgb.White, StandardRgb.Black, 100.024844).SetName("White · Black"),
+        new TestCaseData(StandardRgb.Green, StandardRgb.Red, 76.105436).SetName("Green · Red"),
+        new TestCaseData(StandardRgb.Blue, StandardRgb.Green, 92.321874).SetName("Blue · Green"),
+        new TestCaseData(StandardRgb.Red, StandardRgb.Blue, 84.119853).SetName("Red · Blue"),
+        new TestCaseData(StandardRgb.DeepPink, StandardRgb.DeepPink, 0).SetName("Deep Pink · Deep Pink")
+    ];
+    
+    [TestCaseSource(nameof(Cam02TestData))]
+    public void Cam02(Unicolour reference, Unicolour sample, double expectedDelta)
     {
-        var reference = StandardRgb.Lookup[referenceName];
-        var sample = StandardRgb.Lookup[sampleName];
         var delta = reference.Difference(sample, DeltaE.Cam02);
         Assert.That(delta, Is.EqualTo(expectedDelta).Within(Tolerance));
     }
-
-    [TestCase(nameof(StandardRgb.Black), nameof(StandardRgb.White), 25.661622)]
-    [TestCase(nameof(StandardRgb.Red), nameof(StandardRgb.Green), 22.523082)]
-    [TestCase(nameof(StandardRgb.Green), nameof(StandardRgb.Blue), 24.596320)]
-    [TestCase(nameof(StandardRgb.Blue), nameof(StandardRgb.Red), 20.689226)]
-    [TestCase(nameof(StandardRgb.White), nameof(StandardRgb.Black), 25.661622)]
-    [TestCase(nameof(StandardRgb.Green), nameof(StandardRgb.Red), 22.523082)]
-    [TestCase(nameof(StandardRgb.Blue), nameof(StandardRgb.Green), 24.596320)]
-    [TestCase(nameof(StandardRgb.Red), nameof(StandardRgb.Blue), 20.689226)]
-    [TestCase(nameof(StandardRgb.DeepPink), nameof(StandardRgb.DeepPink), 0)]
-    public void Cam16(string referenceName, string sampleName, double expectedDelta)
+    
+    private static readonly TestCaseData[] Cam16TestData =
+    [
+        new TestCaseData(StandardRgb.Black, StandardRgb.White, 25.661622).SetName("Black · White"),
+        new TestCaseData(StandardRgb.Red, StandardRgb.Green, 22.523082).SetName("Red · Green"),
+        new TestCaseData(StandardRgb.Green, StandardRgb.Blue, 24.596320).SetName("Green · Blue"),
+        new TestCaseData(StandardRgb.Blue, StandardRgb.Red, 20.689226).SetName("Blue · Red"),
+        new TestCaseData(StandardRgb.White, StandardRgb.Black, 25.661622).SetName("White · Black"),
+        new TestCaseData(StandardRgb.Green, StandardRgb.Red, 22.523082).SetName("Green · Red"),
+        new TestCaseData(StandardRgb.Blue, StandardRgb.Green, 24.596320).SetName("Blue · Green"),
+        new TestCaseData(StandardRgb.Red, StandardRgb.Blue, 20.689226).SetName("Red · Blue"),
+        new TestCaseData(StandardRgb.DeepPink, StandardRgb.DeepPink, 0).SetName("Deep Pink · Deep Pink")
+    ];
+    
+    [TestCaseSource(nameof(Cam16TestData))]
+    public void Cam16(Unicolour reference, Unicolour sample, double expectedDelta)
     {
-        var reference = StandardRgb.Lookup[referenceName];
-        var sample = StandardRgb.Lookup[sampleName];
         var delta = reference.Difference(sample, DeltaE.Cam16);
         Assert.That(delta, Is.EqualTo(expectedDelta).Within(Tolerance));
     }

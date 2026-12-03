@@ -12,43 +12,37 @@ public class KnownOkhsvTests
     [Test]
     public void Red()
     {
-        var red = StandardRgb.Red;
-        TestUtils.AssertColour(red, new Okhsv(0.0812052366453962 * 360, 0.9995219692256989, 1.0000000001685625), Tolerance);
+        TestUtils.AssertColour(StandardRgb.Red, new Okhsv(0.0812052366453962 * 360, 0.9995219692256989, 1.0000000001685625), Tolerance);
     }
     
     [Test]
     public void Green()
     {
-        var green = StandardRgb.Green;
-        TestUtils.AssertColour(green, new Okhsv(0.3958203857994721 * 360, 0.9999997210415695, 0.9999999884428648), Tolerance);
+        TestUtils.AssertColour(StandardRgb.Green, new Okhsv(0.3958203857994721 * 360, 0.9999997210415695, 0.9999999884428648), Tolerance);
     }
     
     [Test]
     public void Blue()
     {
-        var blue = StandardRgb.Blue;
-        TestUtils.AssertColour(blue, new Okhsv(0.7334778351057084 * 360, 0.9999910912349018, 0.9999999646150918), Tolerance);
+        TestUtils.AssertColour(StandardRgb.Blue, new Okhsv(0.7334778351057084 * 360, 0.9999910912349018, 0.9999999646150918), Tolerance);
     }
     
     [Test]
     public void Black()
     {
-        var black = StandardRgb.Black;
-        TestUtils.AssertColour(black, new Okhsv(0, 0, 0), Tolerance);
+        TestUtils.AssertColour(StandardRgb.Black, new Okhsv(0, 0, 0), Tolerance);
     }
     
     [Test]
     public void White()
     {
-        var white = StandardRgb.White;
-        TestUtils.AssertColour(white, new Okhsv(0.2496543419330623 * 360, 0, 1.000000027003774), Tolerance);
+        TestUtils.AssertColour(StandardRgb.White, new Okhsv(0.2496543419330623 * 360, 0, 1.000000027003774), Tolerance);
     }
     
     [Test]
     public void Grey()
     {
-        var grey = StandardRgb.Grey;
-        TestUtils.AssertColour(grey, new Okhsv(0.24965434119047608 * 360, 0, 0.5337598416065157), Tolerance);
+        TestUtils.AssertColour(StandardRgb.Grey, new Okhsv(0.24965434119047608 * 360, 0, 0.5337598416065157), Tolerance);
     }
     
     [Test]

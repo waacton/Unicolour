@@ -11,8 +11,7 @@ public class KnownTslTests
     [Test]
     public void Red()
     {
-        var red = StandardRgb.Red;
-        TestUtils.AssertColour(red, new Tsl(0.573791808825217 * 360, 1.0, 0.299), Tolerance);
+        TestUtils.AssertColour(StandardRgb.Red, new Tsl(0.573791808825217 * 360, 1.0, 0.299), Tolerance);
     }
     
     [Test]
@@ -25,8 +24,7 @@ public class KnownTslTests
     [Test]
     public void Yellow()
     {
-        var yellow = StandardRgb.Yellow;
-        TestUtils.AssertColour(yellow, new Tsl(0.375 * 360, 0.316227766016838, 0.886), Tolerance);
+        TestUtils.AssertColour(StandardRgb.Yellow, new Tsl(0.375 * 360, 0.316227766016838, 0.886), Tolerance);
     }
     
     [Test]
@@ -39,8 +37,7 @@ public class KnownTslTests
     [Test]
     public void Green()
     {
-        var green = StandardRgb.Green;
-        TestUtils.AssertColour(green, new Tsl(0.176208191174783 * 360, 1.0, 0.587), Tolerance);
+        TestUtils.AssertColour(StandardRgb.Green, new Tsl(0.176208191174783 * 360, 1.0, 0.587), Tolerance);
     }
     
     [Test]
@@ -53,8 +50,7 @@ public class KnownTslTests
     [Test]
     public void Cyan()
     {
-        var cyan = StandardRgb.Cyan;
-        TestUtils.AssertColour(cyan, new Tsl(0.073791808825217 * 360, 0.5, 0.701), Tolerance);
+        TestUtils.AssertColour(StandardRgb.Cyan, new Tsl(0.073791808825217 * 360, 0.5, 0.701), Tolerance);
     }
     
     [Test]
@@ -67,8 +63,7 @@ public class KnownTslTests
     [Test]
     public void Blue()
     {
-        var blue = StandardRgb.Blue;
-        TestUtils.AssertColour(blue, new Tsl(0.875 * 360, 0.632455532033676, 0.114), Tolerance);
+        TestUtils.AssertColour(StandardRgb.Blue, new Tsl(0.875 * 360, 0.632455532033676, 0.114), Tolerance);
     }
     
     [Test]
@@ -81,8 +76,7 @@ public class KnownTslTests
     [Test]
     public void Magenta()
     {
-        var magenta = StandardRgb.Magenta;
-        TestUtils.AssertColour(magenta, new Tsl(0.676208191174783 * 360, 0.5, 0.413), Tolerance);
+        TestUtils.AssertColour(StandardRgb.Magenta, new Tsl(0.676208191174783 * 360, 0.5, 0.413), Tolerance);
     }
     
     [Test]
@@ -95,22 +89,19 @@ public class KnownTslTests
     [Test]
     public void Black()
     {
-        var black = StandardRgb.Black;
-        TestUtils.AssertColour(black, new Tsl(0.0 * 360, 0.0, 0.0), Tolerance);
+        TestUtils.AssertColour(StandardRgb.Black, new Tsl(0.0 * 360, 0.0, 0.0), Tolerance);
     }
     
     [Test]
     public void Grey()
     {
-        var grey = StandardRgb.Grey;
-        TestUtils.AssertColour(grey, new Tsl(0.0 * 360, 0.0, 0.5), Tolerance);
+        TestUtils.AssertColour(StandardRgb.Grey, new Tsl(0.0 * 360, 0.0, 0.5), Tolerance);
     }
     
     [Test]
     public void White()
     {
-        var white = StandardRgb.White;
-        TestUtils.AssertColour(white, new Tsl(0.0 * 360, 0.0, 1.0), Tolerance);
+        TestUtils.AssertColour(StandardRgb.White, new Tsl(0.0 * 360, 0.0, 1.0), Tolerance);
     }
     
     [Test]

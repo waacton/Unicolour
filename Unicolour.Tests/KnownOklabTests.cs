@@ -12,43 +12,37 @@ public class KnownOklabTests
     [Test]
     public void Red()
     {
-        var red = StandardRgb.Red;
-        TestUtils.AssertColour(red, new Oklab(0.6279553606145516, 0.22486306106597398, 0.1258462985307351), Tolerance);
+        TestUtils.AssertColour(StandardRgb.Red, new Oklab(0.6279553606145516, 0.22486306106597398, 0.1258462985307351), Tolerance);
     }
     
     [Test]
     public void Green()
     {
-        var green = StandardRgb.Green;
-        TestUtils.AssertColour(green, new Oklab(0.8664396115356694, -0.23388757418790818, 0.17949847989672985), Tolerance);
+        TestUtils.AssertColour(StandardRgb.Green, new Oklab(0.8664396115356694, -0.23388757418790818, 0.17949847989672985), Tolerance);
     }
     
     [Test]
     public void Blue()
     {
-        var blue = StandardRgb.Blue;
-        TestUtils.AssertColour(blue, new Oklab(0.4520137183853429, -0.03245698416876397, -0.3115281476783751), Tolerance);
+        TestUtils.AssertColour(StandardRgb.Blue, new Oklab(0.4520137183853429, -0.03245698416876397, -0.3115281476783751), Tolerance);
     }
     
     [Test]
     public void Black()
     {
-        var black = StandardRgb.Black;
-        TestUtils.AssertColour(black, new Oklab(0.0, 0.0, 0.0), Tolerance);
+        TestUtils.AssertColour(StandardRgb.Black, new Oklab(0.0, 0.0, 0.0), Tolerance);
     }
     
     [Test]
     public void White()
     {
-        var white = StandardRgb.White;
-        TestUtils.AssertColour(white, new Oklab(1.0, 0.0, 0.0), Tolerance);
+        TestUtils.AssertColour(StandardRgb.White, new Oklab(1.0, 0.0, 0.0), Tolerance);
     }
     
     [Test]
     public void Grey()
     {
-        var grey = StandardRgb.Grey;
-        TestUtils.AssertColour(grey, new Oklab(0.5981807266228486, 4.842454215392422e-11, 2.2296533230825588e-8), Tolerance);
+        TestUtils.AssertColour(StandardRgb.Grey, new Oklab(0.5981807266228486, 4.842454215392422e-11, 2.2296533230825588e-8), Tolerance);
     }
     
     /*

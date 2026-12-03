@@ -11,36 +11,31 @@ public class KnownHsluvTests
     [Test]
     public void Red()
     {
-        var red = StandardRgb.Red;
-        TestUtils.AssertColour(red, new Hsluv(12.177, 100.00, 53.237), Tolerance);
+        TestUtils.AssertColour(StandardRgb.Red, new Hsluv(12.177, 100.00, 53.237), Tolerance);
     }
     
     [Test]
     public void Green()
     {
-        var green = StandardRgb.Green;
-        TestUtils.AssertColour(green, new Hsluv(127.72, 100.00, 87.736), Tolerance);
+        TestUtils.AssertColour(StandardRgb.Green, new Hsluv(127.72, 100.00, 87.736), Tolerance);
     }
     
     [Test]
     public void Blue()
     {
-        var blue = StandardRgb.Blue;
-        TestUtils.AssertColour(blue, new Hsluv(265.87, 100.00, 32.301), Tolerance);
+        TestUtils.AssertColour(StandardRgb.Blue, new Hsluv(265.87, 100.00, 32.301), Tolerance);
     }
     
     [Test]
     public void Black()
     {
-        var black = StandardRgb.Black;
-        TestUtils.AssertColour(black, new Hsluv(0.0, 0.0, 0.0), Tolerance);
+        TestUtils.AssertColour(StandardRgb.Black, new Hsluv(0.0, 0.0, 0.0), Tolerance);
     }
     
     [Test]
     public void White()
     {
-        var white = StandardRgb.White;
-        TestUtils.AssertColour(white, new Hsluv(180.0, 0.0, 100.0), Tolerance);
+        TestUtils.AssertColour(StandardRgb.White, new Hsluv(180.0, 0.0, 100.0), Tolerance);
     }
     
     [Test]

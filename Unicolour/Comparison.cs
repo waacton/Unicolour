@@ -135,7 +135,7 @@ internal static class Comparison
                 0.20 * Math.Cos(ToRadians(4 * avgHPrime - 63));
 
         var deltaLPrime = l2 - l1;
-        var deltaCPrime = c2 - c1;
+        var deltaCPrime = c2Prime - c1Prime;
         var deltaHPrime = 2 * Math.Sqrt(c1Prime * c2Prime) * Math.Sin(ToRadians(hPrimeDelta / 2.0));
 
         const int kl = 1;

@@ -11,29 +11,25 @@ public class KnownOklrchTests
     [Test]
     public void Red()
     {
-        var red = StandardRgb.Red;
-        TestUtils.AssertColour(red, new Oklrch(0.56808, 0.25768, 29.23), Tolerance);
+        TestUtils.AssertColour(StandardRgb.Red, new Oklrch(0.56808, 0.25768, 29.23), Tolerance);
     }
     
     [Test]
     public void Green()
     {
-        var green = StandardRgb.Green;
-        TestUtils.AssertColour(green, new Oklrch(0.84453, 0.29483, 142.50), Tolerance);
+        TestUtils.AssertColour(StandardRgb.Green, new Oklrch(0.84453, 0.29483, 142.50), Tolerance);
     }
     
     [Test]
     public void Blue()
     {
-        var blue = StandardRgb.Blue;
-        TestUtils.AssertColour(blue, new Oklrch(0.36657, 0.31321, 264.05), Tolerance);
+        TestUtils.AssertColour(StandardRgb.Blue, new Oklrch(0.36657, 0.31321, 264.05), Tolerance);
     }
     
     [Test]
     public void Black()
     {
-        var black = StandardRgb.Black;
-        TestUtils.AssertColour(black, new Oklrch(0.0, 0.0, 0.0), Tolerance);
+        TestUtils.AssertColour(StandardRgb.Black, new Oklrch(0.0, 0.0, 0.0), Tolerance);
     }
     
     [Test]

@@ -10,35 +10,30 @@ public class KnownYcgcoTests
     [Test]
     public void Red()
     {
-        var red = StandardRgb.Red;
-        TestUtils.AssertColour(red, new Ycgco(0.25, -0.25, 0.5), Tolerance);
+        TestUtils.AssertColour(StandardRgb.Red, new Ycgco(0.25, -0.25, 0.5), Tolerance);
     }
     
     [Test]
     public void Green()
     {
-        var green = StandardRgb.Green;
-        TestUtils.AssertColour(green, new Ycgco(0.5, 0.5, 0), Tolerance);
+        TestUtils.AssertColour(StandardRgb.Green, new Ycgco(0.5, 0.5, 0), Tolerance);
     }
     
     [Test]
     public void Blue()
     {
-        var blue = StandardRgb.Blue;
-        TestUtils.AssertColour(blue, new Ycgco(0.25, -0.25, -0.5), Tolerance);
+        TestUtils.AssertColour(StandardRgb.Blue, new Ycgco(0.25, -0.25, -0.5), Tolerance);
     }
     
     [Test]
     public void Black()
     {
-        var black = StandardRgb.Black;
-        TestUtils.AssertColour(black, new Ycgco(0.0, 0.0, 0.0), Tolerance);
+        TestUtils.AssertColour(StandardRgb.Black, new Ycgco(0.0, 0.0, 0.0), Tolerance);
     }
     
     [Test]
     public void White()
     {
-        var white = StandardRgb.White;
-        TestUtils.AssertColour(white, new Ycgco(1.0, 0.0, 0.0), Tolerance);
+        TestUtils.AssertColour(StandardRgb.White, new Ycgco(1.0, 0.0, 0.0), Tolerance);
     }
 }

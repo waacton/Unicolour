@@ -11,36 +11,31 @@ public class KnownHsiTests
     [Test]
     public void Red()
     {
-        var red = StandardRgb.Red;
-        TestUtils.AssertColour(red, new Hsi(0, 1.0, 1 / 3.0), Tolerance);
+        TestUtils.AssertColour(StandardRgb.Red, new Hsi(0, 1.0, 1 / 3.0), Tolerance);
     }
     
     [Test]
     public void Green()
     {
-        var green = StandardRgb.Green;
-        TestUtils.AssertColour(green, new Hsi(120, 1.0, 1 / 3.0), Tolerance);
+        TestUtils.AssertColour(StandardRgb.Green, new Hsi(120, 1.0, 1 / 3.0), Tolerance);
     }
     
     [Test]
     public void Blue()
     {
-        var blue = StandardRgb.Blue;
-        TestUtils.AssertColour(blue, new Hsi(240, 1.0, 1 / 3.0), Tolerance);
+        TestUtils.AssertColour(StandardRgb.Blue, new Hsi(240, 1.0, 1 / 3.0), Tolerance);
     }
     
     [Test]
     public void Black()
     {
-        var black = StandardRgb.Black;
-        TestUtils.AssertColour(black, new Hsi(0, 0.0, 0.0), Tolerance);
+        TestUtils.AssertColour(StandardRgb.Black, new Hsi(0, 0.0, 0.0), Tolerance);
     }
     
     [Test]
     public void White()
     {
-        var white = StandardRgb.White;
-        TestUtils.AssertColour(white, new Hsi(0, 0.0, 1.0), Tolerance);
+        TestUtils.AssertColour(StandardRgb.White, new Hsi(0, 0.0, 1.0), Tolerance);
     }
     
     [Test]

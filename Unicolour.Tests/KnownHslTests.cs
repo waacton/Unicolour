@@ -11,36 +11,31 @@ public class KnownHslTests
     [Test]
     public void Red()
     {
-        var red = StandardRgb.Red;
-        TestUtils.AssertColour(red, new Hsl(0, 1.0, 0.5), Tolerance);
+        TestUtils.AssertColour(StandardRgb.Red, new Hsl(0, 1.0, 0.5), Tolerance);
     }
     
     [Test]
     public void Green()
     {
-        var green = StandardRgb.Green;
-        TestUtils.AssertColour(green, new Hsl(120, 1.0, 0.5), Tolerance);
+        TestUtils.AssertColour(StandardRgb.Green, new Hsl(120, 1.0, 0.5), Tolerance);
     }
     
     [Test]
     public void Blue()
     {
-        var blue = StandardRgb.Blue;
-        TestUtils.AssertColour(blue, new Hsl(240, 1.0, 0.5), Tolerance);
+        TestUtils.AssertColour(StandardRgb.Blue, new Hsl(240, 1.0, 0.5), Tolerance);
     }
     
     [Test]
     public void Black()
     {
-        var black = StandardRgb.Black;
-        TestUtils.AssertColour(black, new Hsl(0, 0.0, 0.0), Tolerance);
+        TestUtils.AssertColour(StandardRgb.Black, new Hsl(0, 0.0, 0.0), Tolerance);
     }
     
     [Test]
     public void White()
     {
-        var white = StandardRgb.White;
-        TestUtils.AssertColour(white, new Hsl(0, 0.0, 1.0), Tolerance);
+        TestUtils.AssertColour(StandardRgb.White, new Hsl(0, 0.0, 1.0), Tolerance);
     }
     
     [Test]

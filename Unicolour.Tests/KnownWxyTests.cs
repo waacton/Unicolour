@@ -11,50 +11,43 @@ public class KnownWxyTests
     [Test]
     public void Red()
     {
-        var red = StandardRgb.Red;
-        TestUtils.AssertColour(red, new Wxy(611.2792816164048, 0.9167808317011886, 0.21267285140562237), Tolerance);
+        TestUtils.AssertColour(StandardRgb.Red, new Wxy(611.2792816164048, 0.9167808317011886, 0.21267285140562237), Tolerance);
     }
     
     [Test]
     public void Green()
     {
-        var green = StandardRgb.Green;
-        TestUtils.AssertColour(green, new Wxy(549.1325521262072, 0.7344486823607274, 0.7151521552878177), Tolerance);
+        TestUtils.AssertColour(StandardRgb.Green, new Wxy(549.1325521262072, 0.7344486823607274, 0.7151521552878177), Tolerance);
     }
     
     [Test]
     public void Blue()
     {
-        var blue = StandardRgb.Blue;
-        TestUtils.AssertColour(blue, new Wxy(464.30730389823566, 0.9249258072942851, 0.07217499330655955), Tolerance);
+        TestUtils.AssertColour(StandardRgb.Blue, new Wxy(464.30730389823566, 0.9249258072942851, 0.07217499330655955), Tolerance);
     }
     
     [Test]
     public void Cyan()
     {
-        var cyan = StandardRgb.Cyan;
-        TestUtils.AssertColour(cyan, new Wxy(491.48970978428736, 0.3211884743401833, 0.7873271485943772), Tolerance);
+        TestUtils.AssertColour(StandardRgb.Cyan, new Wxy(491.48970978428736, 0.3211884743401833, 0.7873271485943772), Tolerance);
     }
     
     [Test]
     public void Magenta()
     {
-        var magenta = StandardRgb.Magenta;
-        TestUtils.AssertColour(magenta, new Wxy(-549.1325521262073, 0.6872746354096638, 0.28484784471218194), Tolerance);
+        TestUtils.AssertColour(StandardRgb.Magenta, new Wxy(-549.1325521262073, 0.6872746354096638, 0.28484784471218194), Tolerance);
     }
     
     [Test]
     public void Yellow()
     {
-        var yellow = StandardRgb.Yellow;
-        TestUtils.AssertColour(yellow, new Wxy(570.4622811675213, 0.7920870446740987, 0.9278250066934401), Tolerance);
+        TestUtils.AssertColour(StandardRgb.Yellow, new Wxy(570.4622811675213, 0.7920870446740987, 0.9278250066934401), Tolerance);
     }
     
     [Test]
     public void Black()
     {
-        var black = StandardRgb.Black;
-        TestUtils.AssertColour(black, new Wxy(360.0, 0.0, 0.0), Tolerance);
+        TestUtils.AssertColour(StandardRgb.Black, new Wxy(360.0, 0.0, 0.0), Tolerance);
     }
     
     [Test]
@@ -68,8 +61,7 @@ public class KnownWxyTests
     [Test]
     public void Grey()
     {
-        var grey = StandardRgb.Grey;
-        TestUtils.AssertColour(grey, new Wxy(360.0, 0.0, 0.2140411404822325), Tolerance);
+        TestUtils.AssertColour(StandardRgb.Grey, new Wxy(360.0, 0.0, 0.2140411404822325), Tolerance);
     }
     
     [Test]

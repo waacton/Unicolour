@@ -11,36 +11,31 @@ public class KnownHctTests
     [Test]
     public void Red()
     {
-        var red = StandardRgb.Red;
-        TestUtils.AssertColour(red, new Hct(27.408, 113.358, 53.241), 0.005);
+        TestUtils.AssertColour(StandardRgb.Red, new Hct(27.408, 113.358, 53.241), 0.005);
     }
     
     [Test]
     public void Green()
     {
-        var green = StandardRgb.Green;
-        TestUtils.AssertColour(green, new Hct(142.139, 108.410, 87.737), 0.005);
+        TestUtils.AssertColour(StandardRgb.Green, new Hct(142.139, 108.410, 87.737), 0.005);
     }
     
     [Test]
     public void Blue()
     {
-        var blue = StandardRgb.Blue;
-        TestUtils.AssertColour(blue, new Hct(282.788, 87.230, 32.302), 0.005);
+        TestUtils.AssertColour(StandardRgb.Blue, new Hct(282.788, 87.230, 32.302), 0.005);
     }
     
     [Test]
     public void Black()
     {
-        var black = StandardRgb.Black;
-        TestUtils.AssertColour(black, new Hct(0.000, 0.000, 0.000), 0.005);
+        TestUtils.AssertColour(StandardRgb.Black, new Hct(0.000, 0.000, 0.000), 0.005);
     }
     
     [Test]
     public void White()
     {
-        var white = StandardRgb.White;
-        TestUtils.AssertColour(white, HctWhiteTriplet, 0.005);
+        TestUtils.AssertColour(StandardRgb.White, HctWhiteTriplet, 0.005);
     }
     
     [Test]

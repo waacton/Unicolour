@@ -16,8 +16,8 @@ public class RoundtripOklabTests
     public void ViaXyz(ColourTriplet triplet)
     {
         var original = new Oklab(triplet.First, triplet.Second, triplet.Third);
-        var xyz = Oklab.ToXyz(original, XyzConfig.ChromaticAdaptor, RgbConfig);
-        var roundtrip = Oklab.FromXyz(xyz, XyzConfig.ChromaticAdaptor, RgbConfig);
+        var xyz = Oklab.ToXyz(original, XyzConfig.ChromaticAdaptor);
+        var roundtrip = Oklab.FromXyz(xyz, XyzConfig.ChromaticAdaptor);
         TestUtils.AssertTriplet(roundtrip, original, Tolerance);
     }
     
@@ -34,8 +34,8 @@ public class RoundtripOklabTests
     public void ViaOkhsv(ColourTriplet triplet)
     {
         var original = new Oklab(triplet.First, triplet.Second, triplet.Third);
-        var okhsv = Okhsv.FromOklab(original, XyzConfig.ChromaticAdaptor, RgbConfig);
-        var roundtrip = Okhsv.ToOklab(okhsv, XyzConfig.ChromaticAdaptor, RgbConfig);
+        var okhsv = Okhsv.FromOklab(original, XyzConfig.ChromaticAdaptor);
+        var roundtrip = Okhsv.ToOklab(okhsv, XyzConfig.ChromaticAdaptor);
         TestUtils.AssertTriplet(roundtrip, original, Tolerance);
     }
     
@@ -43,15 +43,15 @@ public class RoundtripOklabTests
     public void ViaOkhsl(ColourTriplet triplet)
     {
         var original = new Oklab(triplet.First, triplet.Second, triplet.Third);
-        var okhsl = Okhsl.FromOklab(original, XyzConfig.ChromaticAdaptor, RgbConfig);
-        var roundtrip = Okhsl.ToOklab(okhsl, XyzConfig.ChromaticAdaptor, RgbConfig);
+        var okhsl = Okhsl.FromOklab(original, XyzConfig.ChromaticAdaptor);
+        var roundtrip = Okhsl.ToOklab(okhsl, XyzConfig.ChromaticAdaptor);
         
         // OKLAB <-> OKHSL is not 1:1
         // as OKHSL does not handle OKLAB values that are out of the RGB gamut
         // and can result in OKHSL values that actually maps to a different OKLAB 
         if (TestUtils.MaxDiff(roundtrip, original) > Tolerance)
         {
-            var xyz = Oklab.ToXyz(original, XyzConfig.ChromaticAdaptor, RgbConfig);
+            var xyz = Oklab.ToXyz(original, XyzConfig.ChromaticAdaptor);
             var rgbLinear = RgbLinear.FromXyz(xyz, RgbConfig, XyzConfig.ChromaticAdaptor);
             var rgb = Rgb.FromRgbLinear(rgbLinear, RgbConfig, DynamicRange.High);
             Assert.That(roundtrip.L, Is.EqualTo(original.L).Within(Tolerance));

@@ -7,42 +7,59 @@ namespace Wacton.Unicolour.Tests;
 // matches values produced by https://github.com/bottosson/bottosson.github.io/blob/master/misc/colorpicker/colorconversion.js
 public class KnownOkhslTests
 {
-    private const double Tolerance = 0.0000005;
+    private const double Tolerance = 0.0005;
+    private const double ToleranceFourDigit = 0.00005;
     
     [Test]
     public void Red()
     {
-        TestUtils.AssertColour(StandardRgb.Red, new Okhsl(0.0812052366453962 * 360, 1.0000000001433997, 0.5680846525040862), Tolerance);
+        var expected = new Okhsl(0.0812052366453962 * 360, 1, 0.5680846525040862);
+        TestUtils.AssertColour(StandardRgb.Red, expected, Tolerance);
+        TestUtils.AssertColour(StandardRgbFourDigit.Red, expected, ToleranceFourDigit);
     }
     
     [Test]
     public void Green()
     {
-        TestUtils.AssertColour(StandardRgb.Green, new Okhsl(0.3958203857994721 * 360, 0.9999999700728788, 0.8445289645307816), Tolerance);
+        var expected = new Okhsl(0.3958203857994721 * 360, 1, 0.8445289645307816);
+        TestUtils.AssertColour(StandardRgb.Green, expected, Tolerance);
+        TestUtils.AssertColour(StandardRgbFourDigit.Green, expected, ToleranceFourDigit);
     }
     
     [Test]
     public void Blue()
     {
-        TestUtils.AssertColour(StandardRgb.Blue, new Okhsl(0.7334778351057084 * 360, 0.9999999948631134, 0.3665653394260194), Tolerance);
+        // ASTM-white adapted to 4-digit-white shifts blue primary ever so slightly
+        // but because pure blue is at the tip of a very thin spike, this tiny shift has a notable difference for the saturation value
+        var expected = new Okhsl(0.7334778351057084 * 360, 1, 0.3665653394260194);
+        var expectedFromAstm = new Okhsl(0.7334778351057084 * 360, 1.02929, 0.3665653394260194);
+        TestUtils.AssertColour(StandardRgb.Blue, expectedFromAstm, Tolerance);
+        TestUtils.AssertColour(StandardRgbFourDigit.Blue, expected, ToleranceFourDigit);
     }
     
     [Test]
     public void Black()
     {
-        TestUtils.AssertColour(StandardRgb.Black, new Okhsl(0, 0, 0), Tolerance);
+        var expected = new Okhsl(0, 0, 0);
+        TestUtils.AssertColour(StandardRgb.Black, expected, Tolerance);
+        TestUtils.AssertColour(StandardRgbFourDigit.Black, expected, ToleranceFourDigit);
     }
     
     [Test]
     public void White()
     {
-        TestUtils.AssertColour(StandardRgb.White, new Okhsl(0.2496543419330623 * 360, 0.5582831888483675, 0.9999999923961898), Tolerance);
+        // reference implementation actually produces saturation of 0.5582831888483675, but the value is meaningless for white
+        var expected = new Okhsl(90, 0.5550786857641706, 1);
+        TestUtils.AssertColour(StandardRgb.White, expected, Tolerance);
+        TestUtils.AssertColour(StandardRgbFourDigit.White, expected, ToleranceFourDigit);
     }
     
     [Test]
     public void Grey()
     {
-        TestUtils.AssertColour(StandardRgb.Grey, new Okhsl(0.24965434119047608 * 360, 1.1616558204531687e-7, 0.5337598228073358), Tolerance);
+        var expected = new Okhsl(90, 0, 0.5337598228073358);
+        TestUtils.AssertColour(StandardRgb.Grey, expected, Tolerance);
+        TestUtils.AssertColour(StandardRgbFourDigit.Grey, expected, ToleranceFourDigit);
     }
     
     [Test]

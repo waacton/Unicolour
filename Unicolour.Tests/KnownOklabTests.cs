@@ -1,5 +1,4 @@
-﻿using System;
-using NUnit.Framework;
+﻿using NUnit.Framework;
 using Wacton.Unicolour.Tests.Utils;
 
 namespace Wacton.Unicolour.Tests;
@@ -7,63 +6,58 @@ namespace Wacton.Unicolour.Tests;
 // matches values produced by https://github.com/bottosson/bottosson.github.io/blob/master/misc/colorpicker/colorconversion.js
 public class KnownOklabTests
 {
-    private const double Tolerance = 0.0000005;
+    private const double Tolerance = 0.00005;
+    private const double ToleranceFourDigit = 0.00000005;
     
     [Test]
     public void Red()
     {
-        TestUtils.AssertColour(StandardRgb.Red, new Oklab(0.6279553606145516, 0.22486306106597398, 0.1258462985307351), Tolerance);
+        var expected = new Oklab(0.6279553606145516, 0.22486306106597398, 0.12584629853073512);
+        TestUtils.AssertColour(StandardRgb.Red, expected, Tolerance);
+        TestUtils.AssertColour(StandardRgbFourDigit.Red, expected, ToleranceFourDigit);
     }
     
     [Test]
     public void Green()
     {
-        TestUtils.AssertColour(StandardRgb.Green, new Oklab(0.8664396115356694, -0.23388757418790818, 0.17949847989672985), Tolerance);
+        var expected = new Oklab(0.8664396115356694, -0.23388757418790818, 0.17949847989672985);
+        TestUtils.AssertColour(StandardRgb.Green, expected, Tolerance);
+        TestUtils.AssertColour(StandardRgbFourDigit.Green, expected, ToleranceFourDigit);
     }
     
     [Test]
     public void Blue()
     {
-        TestUtils.AssertColour(StandardRgb.Blue, new Oklab(0.4520137183853429, -0.03245698416876397, -0.3115281476783751), Tolerance);
+        var expected = new Oklab(0.4520137183853429, -0.03245698416876397, -0.3115281476783751);
+        TestUtils.AssertColour(StandardRgb.Blue, expected, Tolerance);
+        TestUtils.AssertColour(StandardRgbFourDigit.Blue, expected, ToleranceFourDigit);
     }
     
     [Test]
     public void Black()
     {
-        TestUtils.AssertColour(StandardRgb.Black, new Oklab(0.0, 0.0, 0.0), Tolerance);
+        var expected = new Oklab(0.0, 0.0, 0.0);
+        TestUtils.AssertColour(StandardRgb.Black, expected, Tolerance);
+        TestUtils.AssertColour(StandardRgbFourDigit.Black, expected, ToleranceFourDigit);
     }
     
     [Test]
     public void White()
     {
-        TestUtils.AssertColour(StandardRgb.White, new Oklab(1.0, 0.0, 0.0), Tolerance);
+        var expected = new Oklab(1.0, 0.0, 0.0);
+        TestUtils.AssertColour(StandardRgb.White, expected, Tolerance);
+        TestUtils.AssertColour(StandardRgbFourDigit.White, expected, ToleranceFourDigit);
     }
     
     [Test]
     public void Grey()
     {
-        TestUtils.AssertColour(StandardRgb.Grey, new Oklab(0.5981807266228486, 4.842454215392422e-11, 2.2296533230825588e-8), Tolerance);
+        var expected = new Oklab(0.5981807266228486, 4.842454215392422e-11, 2.2296533230825588e-8);
+        TestUtils.AssertColour(StandardRgb.Grey, expected, Tolerance);
+        TestUtils.AssertColour(StandardRgbFourDigit.Grey, expected, ToleranceFourDigit);
     }
     
-    /*
-     * Oklab provides XYZ test values (https://bottosson.github.io/posts/oklab/#table-of-example-xyz-and-oklab-pairs)
-     * except... they seem to be derived from the M1 matrix used in XYZ -> OKLAB as shown in the implementation article
-     * which would be fine except the source code uses a direct RGB -> OKLAB conversion (https://github.com/bottosson/bottosson.github.io/blob/f6f08b7fde9436be1f20f66cebbc739d660898fd/misc/colorpicker/colorconversion.js#L163) 
-     * and RGB -> OKLAB behaviour only matches XYZ -> OKLAB when white point values are the ones that were used to derive M1
-     * however there is no agreement on white point values 😒 (https://ninedegreesbelow.com/photography/well-behaved-profiles-quest.html#white-point-values)
-     * --------------------
-     * the options are to either...
-     * A) assume the XYZ test values are intended to be "correct"
-     * - use explicit M1 matrix (from https://bottosson.github.io/posts/oklab/#converting-from-xyz-to-oklab)
-     * - XYZ -> OKLAB is accurate to these XYZ test values (3.d.p, which is the accuracy of the data provided)
-     * - RGB -> OKLAB is less accurate to the source code (3.d.p)
-     * B) assume the source code is intended to be "correct"
-     * - calculate M1 matrix from config (use explicit RGB -> LMS matrix from https://github.com/bottosson/bottosson.github.io/blob/f6f08b7fde9436be1f20f66cebbc739d660898fd/misc/colorpicker/colorconversion.js#L163)
-     * - XYZ -> OKLAB is less accurate to these XYZ test values (mostly 3.d.p, but 2.d.p in one case)
-     * - RGB -> OKLAB is accurate to the source code (6 d.p)
-     * --------------------
-     * Unicolour assumes B) and that the intention of OKLAB is that RGB -> OKLAB should match the example code
-     */
+    // https://bottosson.github.io/posts/oklab/#table-of-example-xyz-and-oklab-pairs
     private static readonly TestCaseData[] TestData =
     [
         new(new ColourTriplet(0.950, 1.000, 1.089), new ColourTriplet(1.000, 0.000, 0.000)),
@@ -83,32 +77,23 @@ public class KnownOklabTests
     {
         var (x, y, z) = xyz;
         var xyzConfig = XyzConfiguration.D65;
-        var oklab = Oklab.FromXyz(new Xyz(x, y, z, xyzConfig.WhitePoint), xyzConfig.ChromaticAdaptor, RgbConfiguration.StandardRgb);
-        AssertOklab(oklab, expected);
+        var oklab = Oklab.FromXyz(new Xyz(x, y, z, xyzConfig.WhitePoint), xyzConfig.ChromaticAdaptor);
+        TestUtils.AssertTriplet(oklab, expected, 0.0005);
     }
 
     private static void AssertFromXyzD50(ColourTriplet xyz, ColourTriplet expected)
     {
         // create unicolour from default D65 XYZ whitepoint
-        var fromXyzD65 = new Unicolour(ColourSpace.Xyz, xyz.Tuple);
-        var rgb = fromXyzD65.Rgb;
+        var colourInD65 = new Unicolour(ColourSpace.Xyz, xyz.Tuple);
+        var rgb = colourInD65.Rgb;
         
         // using the D65 RGB, create a unicolour based in D50 XYZ
         var configXyzD50 = new Configuration(RgbConfiguration.StandardRgb, XyzConfiguration.D50);
-        
-        var toXyzD50 = new Unicolour(configXyzD50, ColourSpace.Rgb, rgb.Tuple);
-        var oklabFromXyzD50 = toXyzD50.Oklab;
+        var colourInD50 = new Unicolour(configXyzD50, ColourSpace.Rgb, rgb.Tuple);
         
         // since Oklab specifically uses a D65 whitepoint
         // ensure Oklab results are still as expected, despite starting in D50 XYZ
-        AssertOklab(oklabFromXyzD50, expected);
-        Assert.That(fromXyzD65.Xyz, Is.Not.EqualTo(toXyzD50.Xyz));
-    }
-
-    private static void AssertOklab(Oklab oklab, ColourTriplet expected)
-    {
-        Assert.That(Math.Round(oklab.L, 2), Is.EqualTo(Math.Round(expected.First, 2)));
-        Assert.That(Math.Round(oklab.A, 2), Is.EqualTo(Math.Round(expected.Second, 2)));
-        Assert.That(Math.Round(oklab.B, 2), Is.EqualTo(Math.Round(expected.Third, 2)));
+        TestUtils.AssertTriplet(colourInD50.Oklab, expected, 0.0005);
+        Assert.That(colourInD65.Xyz, Is.Not.EqualTo(colourInD50.Xyz));
     }
 }

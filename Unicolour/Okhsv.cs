@@ -24,8 +24,10 @@ public record Okhsv : ColourTriplet
      * this colour space is potentially defined relative to sRGB, but Unicolour does not currently enforce sRGB
      * (using other RGB configs may lead to unexpected results, though it may be desirable to explore non-sRGB behaviour)
      */
+
+    private static readonly RgbConfiguration StandardRgbFourDigit = new(RgbModels.StandardRgb.R, RgbModels.StandardRgb.G, RgbModels.StandardRgb.B, Oklab.D65FourDigit, RgbModels.StandardRgb.FromLinear, RgbModels.StandardRgb.ToLinear, "Oklab sRGB");
     
-    internal static Okhsv FromOklab(Oklab oklab, ChromaticAdaptor chromaticAdaptor, RgbConfiguration rgbConfig)
+    internal static Okhsv FromOklab(Oklab oklab, ChromaticAdaptor chromaticAdaptor)
     {
         var (l, a, b) = oklab;
         
@@ -35,14 +37,14 @@ public record Okhsv : ColourTriplet
             // which is when Oklab has no chroma information, so fall back to 0 saturation
             // and set V to match Lr of OKLrCH from https://bottosson.github.io/misc/colorpicker/ (see also "a new lightness estimate" https://bottosson.github.io/posts/colorpicker/#summary)
             // which appears to be just Toe(l) (https://github.com/bottosson/bottosson.github.io/blob/f6f08b7fde9436be1f20f66cebbc739d660898fd/misc/colorpicker/main.js#L134)
-            return new Okhsv(0, 0, Toe(l), oklab.Limitation);
+            return new Okhsv(0, 0, Oklrab.Toe(l), oklab.Limitation);
         }
         
         var (_, c, h) = ToLchTriplet(oklab);
         var aPrime = a / c;
         var bPrime = b / c;
 
-        var cusp = FindCusp(aPrime, bPrime, chromaticAdaptor, rgbConfig);
+        var cusp = FindCusp(aPrime, bPrime, chromaticAdaptor);
         var (sMax, tMax) = (cusp.S, cusp.T);
         const double s0 = 0.5;
         var k = 1 - s0 / sMax;
@@ -51,14 +53,14 @@ public record Okhsv : ColourTriplet
         var lv = t * l;
         var cv = t * c;
             
-        var lvt = ToeInverse(lv);
+        var lvt = Oklrab.ToeInverse(lv);
         var cvt = cv * lvt / lv;
             
-        var rgbScale = ToLinearRgb(new Oklab(lvt, aPrime * cvt, bPrime * cvt), chromaticAdaptor, rgbConfig);
+        var rgbScale = ToLinearRgb(new Oklab(lvt, aPrime * cvt, bPrime * cvt), chromaticAdaptor, StandardRgbFourDigit);
         var scaleL = CubeRoot(1.0 / new[] { rgbScale.R, rgbScale.G, rgbScale.B, 0.0 }.Max());
             
         l /= scaleL;
-        l = Toe(l);
+        l = Oklrab.Toe(l);
             
         var v = l / lv;
         var s = (s0 + tMax) * cv / (tMax * s0 + tMax * k * cv);
@@ -66,7 +68,7 @@ public record Okhsv : ColourTriplet
         return new Okhsv(h, s, v, oklab.Limitation);
     }
     
-    internal static Oklab ToOklab(Okhsv okhsv, ChromaticAdaptor chromaticAdaptor, RgbConfiguration rgbConfig)
+    internal static Oklab ToOklab(Okhsv okhsv, ChromaticAdaptor chromaticAdaptor)
     {
         var (h, s, v) = okhsv.WithHueModulo();
 
@@ -81,7 +83,7 @@ public record Okhsv : ColourTriplet
 
         var (_, aPrime, bPrime) = FromLchTriplet(new(double.NaN, 1, h));
             
-        var cusp = FindCusp(aPrime, bPrime, chromaticAdaptor, rgbConfig);
+        var cusp = FindCusp(aPrime, bPrime, chromaticAdaptor);
         var (sMax, tMax) = (cusp.S, cusp.T);
         const float s0 = 0.5f;
         var k = 1 - s0 / sMax;
@@ -92,14 +94,14 @@ public record Okhsv : ColourTriplet
         var l = v * lv;
         var c = v * cv;
             
-        var lvt = ToeInverse(lv);
+        var lvt = Oklrab.ToeInverse(lv);
         var cvt = cv * lvt / lv;
             
-        var lNew = ToeInverse(l);
+        var lNew = Oklrab.ToeInverse(l);
         c = c * lNew / l;
         l = lNew;
             
-        var rgbScale = ToLinearRgb(new Oklab(lvt, aPrime * cvt, bPrime * cvt), chromaticAdaptor, rgbConfig);
+        var rgbScale = ToLinearRgb(new Oklab(lvt, aPrime * cvt, bPrime * cvt), chromaticAdaptor, StandardRgbFourDigit);
         var scaleL = CubeRoot(1.0 / new[] { rgbScale.R, rgbScale.G, rgbScale.B, 0.0 }.Max());
             
         l *= scaleL;
@@ -111,10 +113,10 @@ public record Okhsv : ColourTriplet
         return new Oklab(l, a, b, okhsv.Limitation);
     }
 
-    internal static Cusp FindCusp(double a, double b, ChromaticAdaptor chromaticAdaptor, RgbConfiguration rgbConfig)
+    internal static Cusp FindCusp(double a, double b, ChromaticAdaptor chromaticAdaptor)
     {
         var sCusp = ComputeMaxSaturation(a, b);
-        var rgbAtMax = ToLinearRgb(new Oklab(1, sCusp * a, sCusp * b), chromaticAdaptor, rgbConfig);
+        var rgbAtMax = ToLinearRgb(new Oklab(1, sCusp * a, sCusp * b), chromaticAdaptor, StandardRgbFourDigit);
         var lCusp = CubeRoot(1.0 / new[] { rgbAtMax.R, rgbAtMax.G, rgbAtMax.B }.Max());
         var cCusp = lCusp * sCusp;
         return new(lCusp, cCusp);
@@ -184,18 +186,10 @@ public record Okhsv : ColourTriplet
 
     private static RgbLinear ToLinearRgb(Oklab oklab, ChromaticAdaptor chromaticAdaptor, RgbConfiguration rgbConfig)
     {
-        var xyz = Oklab.ToXyz(oklab, chromaticAdaptor, rgbConfig);
+        var xyz = Oklab.ToXyz(oklab, chromaticAdaptor);
         var rgbLinear = RgbLinear.FromXyz(xyz, rgbConfig, chromaticAdaptor);
         return rgbLinear;
     }
-    
-    private const double K1 = 0.206;
-    private const double K2 = 0.03;
-    private const double K3 = (1 + K1) / (1 + K2);
-    
-    internal static double Toe(double x) => 0.5 * (K3 * x - K1 + Math.Sqrt((K3 * x - K1) * (K3 * x - K1) + 4 * K2 * K3 * x));
-    
-    internal static double ToeInverse(double x) => (Math.Pow(x, 2) + K1 * x) / (K3 * (x + K2));
     
     internal record Cusp(double L, double C)
     {

@@ -25,7 +25,7 @@ public record Okhsl : ColourTriplet
      * (using other RGB configs may lead to unexpected results, though it may be desirable to explore non-sRGB behaviour)
      */
     
-    internal static Okhsl FromOklab(Oklab oklab, ChromaticAdaptor chromaticAdaptor, RgbConfiguration rgbConfig)
+    internal static Okhsl FromOklab(Oklab oklab, ChromaticAdaptor chromaticAdaptor)
     {
         var (l, a, b) = oklab;
         
@@ -35,15 +35,15 @@ public record Okhsl : ColourTriplet
             // which is when Oklab has no chroma information, so fall back to 0 saturation
             // and set V to match Lr of OKLrCH from https://bottosson.github.io/misc/colorpicker/ (see also "a new lightness estimate" https://bottosson.github.io/posts/colorpicker/#summary)
             // which appears to be just Toe(l) (https://github.com/bottosson/bottosson.github.io/blob/f6f08b7fde9436be1f20f66cebbc739d660898fd/misc/colorpicker/main.js#L134)
-            return new Okhsl(0, 0, Okhsv.Toe(l), oklab.Limitation);
+            return new Okhsl(0, 0, Oklrab.Toe(l), oklab.Limitation);
         }
         
         var (_, c, h) = ToLchTriplet(oklab);
         var aPrime = a / c;
         var bPrime = b / c;
         
-        var lightness = Okhsv.Toe(l);
-        var (c0, cMid, cMax) = GetCs(l, aPrime, bPrime, chromaticAdaptor, rgbConfig);
+        var lightness = Oklrab.Toe(l);
+        var (c0, cMid, cMax) = GetCs(l, aPrime, bPrime, chromaticAdaptor);
         
         const double mid = 0.8;
         const double midInv = 1.25;
@@ -70,7 +70,7 @@ public record Okhsl : ColourTriplet
         return new Okhsl(h, s, lightness, oklab.Limitation);
     }
 
-    internal static Oklab ToOklab(Okhsl okhsl, ChromaticAdaptor chromaticAdaptor, RgbConfiguration rgbConfig)
+    internal static Oklab ToOklab(Okhsl okhsl, ChromaticAdaptor chromaticAdaptor)
     {
         var (h, s, lightness) = okhsl.WithHueModulo();
         
@@ -79,10 +79,10 @@ public record Okhsl : ColourTriplet
             return new Oklab(lightness, 0, 0, okhsl.Limitation);
         }
         
-        var l = Okhsv.ToeInverse(lightness);
+        var l = Oklrab.ToeInverse(lightness);
 
         var (_, aPrime, bPrime) = FromLchTriplet(new(double.NaN, 1, h));
-        var (c0, cMid, cMax) = GetCs(l, aPrime, bPrime, chromaticAdaptor, rgbConfig);
+        var (c0, cMid, cMax) = GetCs(l, aPrime, bPrime, chromaticAdaptor);
         
         const double mid = 0.8;
         const double midInv = 1.25;
@@ -114,9 +114,9 @@ public record Okhsl : ColourTriplet
         return new Oklab(l, a, b, okhsl.Limitation);
     }
 
-    private static (double c0, double cMid, double cMax) GetCs(double l, double aPrime, double bPrime, ChromaticAdaptor chromaticAdaptor, RgbConfiguration rgbConfig)
+    private static (double c0, double cMid, double cMax) GetCs(double l, double aPrime, double bPrime, ChromaticAdaptor chromaticAdaptor)
     {
-        var cusp = Okhsv.FindCusp(aPrime, bPrime, chromaticAdaptor, rgbConfig);
+        var cusp = Okhsv.FindCusp(aPrime, bPrime, chromaticAdaptor);
         var cMax = FindGamutIntersection(aPrime, bPrime, l, 1, l, cusp);
         var (sMax, tMax) = (cusp.S, cusp.T);
         var k = cMax / Math.Min(l * sMax, (1 - l) * tMax);

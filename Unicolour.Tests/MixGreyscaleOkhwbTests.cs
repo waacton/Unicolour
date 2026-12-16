@@ -60,13 +60,13 @@ public class MixGreyscaleOkhwbTests
         var blackToGrey = black.Mix(grey, ColourSpace.Okhwb, premultiplyAlpha: false);
         var whiteToGrey = white.Mix(grey, ColourSpace.Okhwb, premultiplyAlpha: false);
         
-        double GetL(double first, double second) => Okhsv.ToeInverse((Okhsv.Toe(first) + Okhsv.Toe(second)) / 2.0);
+        double GetL(double first, double second) => Oklrab.ToeInverse((Oklrab.Toe(first) + Oklrab.Toe(second)) / 2.0);
         AssertTriplet(blackToWhite.Oklab, new(GetL(0, 1), 0, 0));
         AssertTriplet(blackToGrey.Oklab, new(GetL(0, 0.5), 0, 0));
         AssertTriplet(whiteToGrey.Oklab, new(GetL(0.5, 1), 0, 0));
         
         // colours created from Oklab therefore hue does not change
-        double GetV(double first, double second) => Okhsv.Toe(GetL(first, second));
+        double GetV(double first, double second) => Oklrab.Toe(GetL(first, second));
         AssertTriplet(blackToWhite.Okhsv, new(0, 0, GetV(0, 1)));
         AssertTriplet(blackToGrey.Okhsv, new(0, 0, GetV(0, 0.5)));
         AssertTriplet(whiteToGrey.Okhsv, new(0, 0, GetV(0.5, 1)));
@@ -83,9 +83,9 @@ public class MixGreyscaleOkhwbTests
         var blackToGrey = black.Mix(grey, ColourSpace.Okhwb, premultiplyAlpha: false);
         var whiteToGrey = white.Mix(grey, ColourSpace.Okhwb, premultiplyAlpha: false);
         
-        AssertTriplet(blackToWhite.Oklab, new(Okhsv.ToeInverse(0.5), 0, 0));
-        AssertTriplet(blackToGrey.Oklab, new(Okhsv.ToeInverse(0.25), 0, 0));
-        AssertTriplet(whiteToGrey.Oklab, new(Okhsv.ToeInverse(0.75), 0, 0));
+        AssertTriplet(blackToWhite.Oklab, new(Oklrab.ToeInverse(0.5), 0, 0));
+        AssertTriplet(blackToGrey.Oklab, new(Oklrab.ToeInverse(0.25), 0, 0));
+        AssertTriplet(whiteToGrey.Oklab, new(Oklrab.ToeInverse(0.75), 0, 0));
         
         // colours created from Okhwb therefore hue changes
         AssertTriplet(blackToWhite.Okhwb, new(330, 0.5, 0.5));

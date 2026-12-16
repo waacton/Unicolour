@@ -7,42 +7,58 @@ namespace Wacton.Unicolour.Tests;
 // matches values produced by https://github.com/bottosson/bottosson.github.io/blob/master/misc/colorpicker/colorconversion.js
 public class KnownOkhsvTests
 {
-    private const double Tolerance = 0.0000005;
+    private const double Tolerance = 0.0005;
+    private const double ToleranceFourDigit = 0.00005;
     
     [Test]
     public void Red()
     {
-        TestUtils.AssertColour(StandardRgb.Red, new Okhsv(0.0812052366453962 * 360, 0.9995219692256989, 1.0000000001685625), Tolerance);
+        var expected = new Okhsv(0.0812052366453962 * 360, 1, 1);
+        TestUtils.AssertColour(StandardRgb.Red, expected, Tolerance);
+        TestUtils.AssertColour(StandardRgbFourDigit.Red, expected, ToleranceFourDigit);
     }
     
     [Test]
     public void Green()
     {
-        TestUtils.AssertColour(StandardRgb.Green, new Okhsv(0.3958203857994721 * 360, 0.9999997210415695, 0.9999999884428648), Tolerance);
+        var expected = new Okhsv(0.3958203857994721 * 360, 1, 1);
+        TestUtils.AssertColour(StandardRgb.Green, expected, Tolerance);
+        TestUtils.AssertColour(StandardRgbFourDigit.Green, expected, ToleranceFourDigit);
     }
     
     [Test]
     public void Blue()
     {
-        TestUtils.AssertColour(StandardRgb.Blue, new Okhsv(0.7334778351057084 * 360, 0.9999910912349018, 0.9999999646150918), Tolerance);
+        // ASTM-white adapted to 4-digit-white shifts blue primary ever so slightly
+        // but because pure blue is at the tip of a very thin spike, this tiny shift has a notable difference for the saturation value
+        var expected = new Okhsv(0.7334778351057084 * 360, 1, 1);
+        var expectedFromAstm = new Okhsv(0.7334778351057084 * 360, 1.08764, 1);
+        TestUtils.AssertColour(StandardRgb.Blue, expectedFromAstm, Tolerance);
+        TestUtils.AssertColour(StandardRgbFourDigit.Blue, expected, ToleranceFourDigit);
     }
     
     [Test]
     public void Black()
     {
-        TestUtils.AssertColour(StandardRgb.Black, new Okhsv(0, 0, 0), Tolerance);
+        var expected = new Okhsv(0, 0, 0);
+        TestUtils.AssertColour(StandardRgb.Black, expected, Tolerance);
+        TestUtils.AssertColour(StandardRgbFourDigit.Black, expected, ToleranceFourDigit);
     }
     
     [Test]
     public void White()
     {
-        TestUtils.AssertColour(StandardRgb.White, new Okhsv(0.2496543419330623 * 360, 0, 1.000000027003774), Tolerance);
+        var expected = new Okhsv(90, 0, 1);
+        TestUtils.AssertColour(StandardRgb.White, expected, Tolerance);
+        TestUtils.AssertColour(StandardRgbFourDigit.White, expected, ToleranceFourDigit);
     }
     
     [Test]
     public void Grey()
     {
-        TestUtils.AssertColour(StandardRgb.Grey, new Okhsv(0.24965434119047608 * 360, 0, 0.5337598416065157), Tolerance);
+        var expected = new Okhsv(90, 0, 0.5337598416065157);
+        TestUtils.AssertColour(StandardRgb.Grey, expected, Tolerance);
+        TestUtils.AssertColour(StandardRgbFourDigit.Grey, expected, ToleranceFourDigit);
     }
     
     [Test]

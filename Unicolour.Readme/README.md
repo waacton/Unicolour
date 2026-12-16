@@ -3,7 +3,7 @@
 [![GitLab](https://badgen.net/static/gitlab/source/ff1493?icon=gitlab)](https://gitlab.com/Wacton/Unicolour)
 [![NuGet](https://badgen.net/nuget/v/Wacton.Unicolour?icon)](https://www.nuget.org/packages/Wacton.Unicolour/)
 [![pipeline status](https://gitlab.com/Wacton/Unicolour/badges/main/pipeline.svg)](https://gitlab.com/Wacton/Unicolour/-/commits/main)
-[![tests passed](https://badgen.net/static/tests/427,753/green/)](https://gitlab.com/Wacton/Unicolour/-/pipelines)
+[![tests passed](https://badgen.net/static/tests/427,865/green/)](https://gitlab.com/Wacton/Unicolour/-/pipelines)
 [![coverage report](https://gitlab.com/Wacton/Unicolour/badges/main/coverage.svg)](https://gitlab.com/Wacton/Unicolour/-/pipelines)
 ![AI generated](https://badgen.net/static/ai%20generated/%20zero%20%25%20✨/8800ff/)
 
@@ -53,11 +53,11 @@ It can be used to [mix](#mix-colours) and [compare](#compare-colours) colours, a
 > TSL · XYB ·
 > LMS · IPT · IC<sub>T</sub>C<sub>P</sub> · J<sub>z</sub>a<sub>z</sub>b<sub>z</sub> · J<sub>z</sub>C<sub>z</sub>h<sub>z</sub> ·
 > Oklab · Oklch · Okhsv · Okhsl · Okhwb · Okl<sub>r</sub>ab · Okl<sub>r</sub>ch ·
-> CIECAM02 JCh · CIECAM02 JMh · CIECAM02 Jsh · CIECAM02 QCh · CIECAM02 QMh · CIECAM02 Qsh · CIECAM02-UCS ·
-> CAM16 JCh · CAM16 JMh · CAM16 Jsh · CAM16 QCh · CAM16 QMh · CAM16 Qsh · CAM16-UCS ·
-> Hellwig JCh · Hellwig JMh · Hellwig Jsh · Hellwig QCh · Hellwig QMh · Hellwig Qsh ·
+> CIECAM02&nbsp;JCh · CIECAM02&nbsp;JMh · CIECAM02&nbsp;Jsh · CIECAM02&nbsp;QCh · CIECAM02&nbsp;QMh · CIECAM02&nbsp;Qsh · CIECAM02-UCS ·
+> CAM16&nbsp;JCh · CAM16&nbsp;JMh · CAM16&nbsp;Jsh · CAM16&nbsp;QCh · CAM16&nbsp;QMh · CAM16&nbsp;Qsh · CAM16-UCS ·
+> Hellwig&nbsp;JCh · Hellwig&nbsp;JMh · Hellwig&nbsp;Jsh · Hellwig&nbsp;QCh · Hellwig&nbsp;QMh · Hellwig&nbsp;Qsh ·
 > HCT ·
-> Munsell HVC ·
+> Munsell&nbsp;HVC ·
 > CMYK&nbsp;/&nbsp;ICC&nbsp;Profile <sup>[?](#use-icc-profiles-for-cmyk-conversion)</sup>
 > ```c#
 > Unicolour pink = new("#FF1493");
@@ -220,7 +220,7 @@ var (l, c, h) = colour.Oklch;
 | Hellwig&nbsp;QMh                                                                        | `ColourSpace.HellwigQmh` | `.HellwigQmh`&nbsp;·&nbsp;`.Hellwig.Qmh` |
 | Hellwig&nbsp;Qsh                                                                        | `ColourSpace.HellwigQsh` | `.HellwigQsh`&nbsp;·&nbsp;`.Hellwig.Qsh` |
 | HCT                                                                                     | `ColourSpace.Hct`        | `.Hct`                                   |
-| Munsell HVC                                                                             | `ColourSpace.Munsell`    | `.Munsell`                               |
+| Munsell&nbsp;HVC                                                                        | `ColourSpace.Munsell`    | `.Munsell`                               |
 | CMYK&nbsp;/&nbsp;ICC&nbsp;Profile <sup>[?](#use-icc-profiles-for-cmyk-conversion)</sup> | -                        | `.Icc`                                   |
 
 <details>
@@ -479,6 +479,7 @@ var difference = red.Difference(blue, DeltaE.Cie76);
 | ΔE<sub>HyAB</sub>                                                 | `DeltaE.Hyab`              |
 | ΔE<sub>OK</sub>                                                   | `DeltaE.Ok`                |
 | ΔE<sub>OK2</sub>                                                  | `DeltaE.Ok2`               |
+| ΔE<sub>OKr2</sub>                                                 | `DeltaE.Okr2`              |
 | ΔE<sub>CAM02</sub>                                                | `DeltaE.Cam02`             |
 | ΔE<sub>CAM16</sub>                                                | `DeltaE.Cam16`             |
 

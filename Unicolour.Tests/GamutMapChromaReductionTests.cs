@@ -10,27 +10,47 @@ public class GamutMapChromaReductionTests
     [Test] // https://www.w3.org/TR/css-color-4/#GM-chroma
     public void YellowOutOfGamut()
     {
-        const double tripletTolerance = 0.00005;
-        var yellowDisplayP3 = new Unicolour(new Configuration(RgbConfiguration.DisplayP3), ColourSpace.Rgb, 1, 1, 0);
-        var yellowStandardRgb = yellowDisplayP3.ConvertToConfiguration(new Configuration(RgbConfiguration.StandardRgb));
-        TestUtils.AssertColour(yellowDisplayP3, new Rgb(1.00000, 1.00000, 0.00000), tripletTolerance);
-        TestUtils.AssertColour(yellowStandardRgb, new Rgb(1.00000, 1.00000, -0.34630), tripletTolerance);
+        var displayP3 = new Unicolour(new Configuration(RgbConfiguration.DisplayP3), ColourSpace.Rgb, 1, 1, 0);
+        Assert.That(displayP3.IsInRgbGamut, Is.True);
+        TestUtils.AssertColour(displayP3, new Rgb(1, 1, 0), 0.00005);
+        TestUtils.AssertColour(displayP3, new Oklch(0.96476, 0.24503, 110.23), 0.00005);
         
-        // different because Unicolour doesn't limit Oklab / Oklch to sRGB
-        TestUtils.AssertColour(yellowStandardRgb, new Oklch(0.96476, 0.24503, 110.23), tripletTolerance);
-        TestUtils.AssertColour(yellowDisplayP3, new Oklch(0.96798, 0.21101, 109.77), tripletTolerance);
-
-        var gamutMappedDisplayP3 = yellowDisplayP3.MapToRgbGamut();
-        Assert.That(gamutMappedDisplayP3, Is.EqualTo(yellowDisplayP3));
-        Assert.That(yellowDisplayP3.IsInRgbGamut, Is.True);
+        var gamutMappedDisplayP3 = displayP3.MapToRgbGamut();
+        Assert.That(gamutMappedDisplayP3, Is.EqualTo(displayP3));
         Assert.That(gamutMappedDisplayP3.IsInRgbGamut, Is.True);
-
-        const double gamutMapTolerance = 0.0025;
-        var gamutMappedStandardRgb = yellowStandardRgb.MapToRgbGamut();
-        Assert.That(yellowStandardRgb.Oklch.C, Is.EqualTo(0.245).Within(gamutMapTolerance));
-        Assert.That(yellowStandardRgb.IsInRgbGamut, Is.False);
-        Assert.That(gamutMappedStandardRgb.Oklch.C, Is.EqualTo(0.210).Within(gamutMapTolerance));
+        
+        var standardRgb = displayP3.ConvertToConfiguration(new Configuration(RgbConfiguration.StandardRgb));
+        Assert.That(standardRgb.IsInRgbGamut, Is.False);
+        TestUtils.AssertColour(standardRgb, new Rgb(1, 1, -0.3463), 0.00005);
+        TestUtils.AssertColour(standardRgb, new Oklch(0.96476, 0.24503, 110.23), 0.00005);
+        Assert.That(standardRgb.Oklch.C, Is.EqualTo(0.245).Within(0.005));
+        
+        var gamutMappedStandardRgb = standardRgb.MapToRgbGamut();
         Assert.That(gamutMappedStandardRgb.IsInRgbGamut, Is.True);
+        Assert.That(gamutMappedStandardRgb.Oklch.C, Is.EqualTo(0.210).Within(0.005));
+    }
+    
+    [Test] // https://www.w3.org/TR/css-color-4/#css-gamut-mapping
+    public void OrangeOutOfGamut1()
+    {
+        var displayP3 = new Unicolour(new Configuration(RgbConfiguration.DisplayP3), ColourSpace.Rgb, 1.1, 0.4, 0.2);
+        Assert.That(displayP3.IsInRgbGamut, Is.False);
+        
+        var displayP3Mapped = displayP3.MapToRgbGamut();
+        Assert.That(displayP3Mapped.IsInRgbGamut, Is.True);
+        TestUtils.AssertColour(displayP3Mapped, new Rgb(1, 0.473, 0.314), 0.0005);
+    }
+    
+    [Test] // https://www.w3.org/TR/css-color-4/#css-gamut-mapping
+    public void OrangeOutOfGamut2()
+    {
+        var displayP3 = new Unicolour(new Configuration(RgbConfiguration.DisplayP3), ColourSpace.Oklch, 0.76, 0.27, 60);
+        Assert.That(displayP3.IsInRgbGamut, Is.False);
+        TestUtils.AssertColour(displayP3, new Rgb(1.062, 0.4954, -0.3115), 0.0005);
+        
+        var displayP3Mapped = displayP3.MapToRgbGamut();
+        Assert.That(displayP3Mapped.IsInRgbGamut, Is.True);
+        TestUtils.AssertColour(displayP3Mapped, new Rgb(1, 0.546, 0), 0.0005);
     }
     
     [TestCase(1.0, 0, 0)]

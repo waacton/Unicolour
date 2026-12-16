@@ -8,7 +8,6 @@ public class RoundtripOkhslTests
 {
     private const double Tolerance = 0.000005;
     private static readonly XyzConfiguration XyzConfig = XyzConfiguration.D65;
-    private static readonly RgbConfiguration RgbConfig = RgbConfiguration.StandardRgb;
     
     internal static readonly List<ColourTriplet> Triplets = Rng.Triplets(ColourSpace.Okhsl, 1500);
     
@@ -16,8 +15,8 @@ public class RoundtripOkhslTests
     public void ViaOklab(ColourTriplet triplet)
     {
         var original = new Okhsl(triplet.First, triplet.Second, triplet.Third);
-        var oklab = Okhsl.ToOklab(original, XyzConfig.ChromaticAdaptor, RgbConfig);
-        var roundtrip = Okhsl.FromOklab(oklab, XyzConfig.ChromaticAdaptor, RgbConfig);
+        var oklab = Okhsl.ToOklab(original, XyzConfig.ChromaticAdaptor);
+        var roundtrip = Okhsl.FromOklab(oklab, XyzConfig.ChromaticAdaptor);
         
         // OKHSV <-> OKLAB is not robust when values are outwith the usual 0 - 1 range
         // many instances of these out-of-gamut values do roundtrip

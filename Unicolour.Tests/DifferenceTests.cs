@@ -260,6 +260,26 @@ public class DifferenceTests
         Assert.That(delta, Is.EqualTo(expectedDelta).Within(Tolerance));
     }
     
+    private static readonly TestCaseData[] Okr2TestData =
+    [
+        new TestCaseData(StandardRgb.Black, StandardRgb.White, 1.000000).SetName("Black · White"),
+        new TestCaseData(StandardRgb.Red, StandardRgb.Green, 0.964234).SetName("Red · Green"),
+        new TestCaseData(StandardRgb.Green, StandardRgb.Blue, 1.164118).SetName("Green · Blue"),
+        new TestCaseData(StandardRgb.Blue, StandardRgb.Red, 1.03472).SetName("Blue · Red"),
+        new TestCaseData(StandardRgb.White, StandardRgb.Black, 1.000000).SetName("White · Black"),
+        new TestCaseData(StandardRgb.Green, StandardRgb.Red, 0.964234).SetName("Green · Red"),
+        new TestCaseData(StandardRgb.Blue, StandardRgb.Green, 1.164118).SetName("Blue · Green"),
+        new TestCaseData(StandardRgb.Red, StandardRgb.Blue, 1.03472).SetName("Red · Blue"),
+        new TestCaseData(StandardRgb.DeepPink, StandardRgb.DeepPink, 0).SetName("Deep Pink · Deep Pink")
+    ];
+    
+    [TestCaseSource(nameof(Okr2TestData))]
+    public void Okr2(Unicolour reference, Unicolour sample, double expectedDelta)
+    {
+        var delta = reference.Difference(sample, DeltaE.Okr2);
+        Assert.That(delta, Is.EqualTo(expectedDelta).Within(Tolerance));
+    }
+    
     private static readonly TestCaseData[] Cam02TestData =
     [
         new TestCaseData(StandardRgb.Black, StandardRgb.White, 100.024844).SetName("Black · White"),
@@ -302,7 +322,7 @@ public class DifferenceTests
     
     [Test, Combinatorial]
     public void RandomSymmetric(
-        [Values(DeltaE.Cie76, DeltaE.Ciede2000, DeltaE.Itp, DeltaE.Z, DeltaE.Hyab, DeltaE.Ok, DeltaE.Ok2, DeltaE.Cam02, DeltaE.Cam16)] DeltaE deltaE, 
+        [Values(DeltaE.Cie76, DeltaE.Ciede2000, DeltaE.Itp, DeltaE.Z, DeltaE.Hyab, DeltaE.Ok, DeltaE.Ok2, DeltaE.Okr2, DeltaE.Cam02, DeltaE.Cam16)] DeltaE deltaE, 
         [ValueSource(nameof(ReferenceSamplePairs))] (Unicolour reference, Unicolour sample) pair)
     {
         var reference = pair.reference;
@@ -330,6 +350,7 @@ public class DifferenceTests
     [TestCase(DeltaE.Hyab, ColourSpace.Lab)]
     [TestCase(DeltaE.Ok, ColourSpace.Oklab)]
     [TestCase(DeltaE.Ok2, ColourSpace.Oklab)]
+    [TestCase(DeltaE.Okr2, ColourSpace.Oklrab)]
     [TestCase(DeltaE.Cam02, ColourSpace.Cam02Ucs)]
     [TestCase(DeltaE.Cam16, ColourSpace.Cam16Ucs)]
     public void AssertNotNumberDeltas(DeltaE deltaE, ColourSpace colourSpace)

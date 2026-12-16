@@ -328,13 +328,13 @@ public partial class Unicolour
             ColourSpace.Ictcp => Ictcp.ToXyz(Ictcp, Configuration.Xyz.ChromaticAdaptor, Configuration.DynamicRange),
             ColourSpace.Jzazbz => Jzazbz.ToXyz(Jzazbz, Configuration.Xyz.ChromaticAdaptor, Configuration.DynamicRange),
             ColourSpace.Jzczhz => Jzazbz.ToXyz(Jzazbz, Configuration.Xyz.ChromaticAdaptor, Configuration.DynamicRange),
-            ColourSpace.Oklab => Oklab.ToXyz(Oklab, Configuration.Xyz.ChromaticAdaptor, Configuration.Rgb),
-            ColourSpace.Oklch => Oklab.ToXyz(Oklab, Configuration.Xyz.ChromaticAdaptor, Configuration.Rgb),
-            ColourSpace.Okhsv => Oklab.ToXyz(Oklab, Configuration.Xyz.ChromaticAdaptor, Configuration.Rgb),
-            ColourSpace.Okhsl => Oklab.ToXyz(Oklab, Configuration.Xyz.ChromaticAdaptor, Configuration.Rgb),
-            ColourSpace.Okhwb => Oklab.ToXyz(Oklab, Configuration.Xyz.ChromaticAdaptor, Configuration.Rgb),
-            ColourSpace.Oklrab => Oklab.ToXyz(Oklab, Configuration.Xyz.ChromaticAdaptor, Configuration.Rgb),
-            ColourSpace.Oklrch => Oklab.ToXyz(Oklab, Configuration.Xyz.ChromaticAdaptor, Configuration.Rgb),
+            ColourSpace.Oklab => Oklab.ToXyz(Oklab, Configuration.Xyz.ChromaticAdaptor),
+            ColourSpace.Oklch => Oklab.ToXyz(Oklab, Configuration.Xyz.ChromaticAdaptor),
+            ColourSpace.Okhsv => Oklab.ToXyz(Oklab, Configuration.Xyz.ChromaticAdaptor),
+            ColourSpace.Okhsl => Oklab.ToXyz(Oklab, Configuration.Xyz.ChromaticAdaptor),
+            ColourSpace.Okhwb => Oklab.ToXyz(Oklab, Configuration.Xyz.ChromaticAdaptor),
+            ColourSpace.Oklrab => Oklab.ToXyz(Oklab, Configuration.Xyz.ChromaticAdaptor),
+            ColourSpace.Oklrch => Oklab.ToXyz(Oklab, Configuration.Xyz.ChromaticAdaptor),
             ColourSpace.Cam02Jch => Wacton.Unicolour.Cam02.Cam.ToXyz(Cam02, Configuration.Cam.WhitePoint, Configuration.Xyz.ChromaticAdaptor),
             ColourSpace.Cam02Jmh => Wacton.Unicolour.Cam02.Cam.ToXyz(Cam02, Configuration.Cam.WhitePoint, Configuration.Xyz.ChromaticAdaptor),
             ColourSpace.Cam02Jsh => Wacton.Unicolour.Cam02.Cam.ToXyz(Cam02, Configuration.Cam.WhitePoint, Configuration.Xyz.ChromaticAdaptor),
@@ -568,12 +568,12 @@ public partial class Unicolour
         {
             ColourSpace.Oklab => (Oklab)SourceTriplet,
             ColourSpace.Oklch => Oklch.ToOklab(Oklch),
-            ColourSpace.Okhsv => Okhsv.ToOklab(Okhsv, Configuration.Xyz.ChromaticAdaptor, Configuration.Rgb),
-            ColourSpace.Okhsl => Okhsl.ToOklab(Okhsl, Configuration.Xyz.ChromaticAdaptor, Configuration.Rgb),
-            ColourSpace.Okhwb => Okhsv.ToOklab(Okhsv, Configuration.Xyz.ChromaticAdaptor, Configuration.Rgb),
+            ColourSpace.Okhsv => Okhsv.ToOklab(Okhsv, Configuration.Xyz.ChromaticAdaptor),
+            ColourSpace.Okhsl => Okhsl.ToOklab(Okhsl, Configuration.Xyz.ChromaticAdaptor),
+            ColourSpace.Okhwb => Okhsv.ToOklab(Okhsv, Configuration.Xyz.ChromaticAdaptor),
             ColourSpace.Oklrab => Oklrab.ToOklab(Oklrab),
             ColourSpace.Oklrch => Oklrab.ToOklab(Oklrab),
-            _ => Oklab.FromXyz(Xyz, Configuration.Xyz.ChromaticAdaptor, Configuration.Rgb)
+            _ => Oklab.FromXyz(Xyz, Configuration.Xyz.ChromaticAdaptor)
         };
     }
 
@@ -592,7 +592,7 @@ public partial class Unicolour
         {
             ColourSpace.Okhsv => (Okhsv)SourceTriplet,
             ColourSpace.Okhwb => Okhwb.ToOkhsv(Okhwb),
-            _ => Okhsv.FromOklab(Oklab, Configuration.Xyz.ChromaticAdaptor, Configuration.Rgb)
+            _ => Okhsv.FromOklab(Oklab, Configuration.Xyz.ChromaticAdaptor)
         };
     }
     
@@ -601,7 +601,7 @@ public partial class Unicolour
         return SourceColourSpace switch
         {
             ColourSpace.Okhsl => (Okhsl)SourceTriplet,
-            _ => Okhsl.FromOklab(Oklab, Configuration.Xyz.ChromaticAdaptor, Configuration.Rgb)
+            _ => Okhsl.FromOklab(Oklab, Configuration.Xyz.ChromaticAdaptor)
         };
     }
     

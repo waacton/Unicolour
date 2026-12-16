@@ -28,14 +28,21 @@ public record Oklrab : ColourTriplet
     internal static Oklrab FromOklab(Oklab oklab)
     {
         var (l, a, b) = oklab;
-        var lr = Okhsv.Toe(l);
+        var lr = Toe(l);
         return new Oklrab(lr, a, b, oklab.Limitation);
     }
     
     internal static Oklab ToOklab(Oklrab oklrab)
     {
         var (lr, a, b) = oklrab;
-        var l = Okhsv.ToeInverse(lr);
+        var l = ToeInverse(lr);
         return new Oklab(l, a, b, oklrab.Limitation);
     }
+    
+    private const double K1 = 0.206;
+    private const double K2 = 0.03;
+    private const double K3 = (1 + K1) / (1 + K2);
+    
+    internal static double Toe(double x) => 0.5 * (K3 * x - K1 + Math.Sqrt((K3 * x - K1) * (K3 * x - K1) + 4 * K2 * K3 * x));
+    internal static double ToeInverse(double x) => (Math.Pow(x, 2) + K1 * x) / (K3 * (x + K2));
 }

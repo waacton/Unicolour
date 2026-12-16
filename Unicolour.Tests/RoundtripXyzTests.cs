@@ -91,8 +91,8 @@ public class RoundtripXyzTests
     public void ViaOklab(ColourTriplet triplet)
     {
         var original = new Xyz(triplet.First, triplet.Second, triplet.Third, XyzConfig.WhitePoint);
-        var oklab = Oklab.FromXyz(original, XyzConfig.ChromaticAdaptor, RgbConfig);
-        var roundtrip = Oklab.ToXyz(oklab, XyzConfig.ChromaticAdaptor, RgbConfig);
+        var oklab = Oklab.FromXyz(original, XyzConfig.ChromaticAdaptor);
+        var roundtrip = Oklab.ToXyz(oklab, XyzConfig.ChromaticAdaptor);
         TestUtils.AssertTriplet(roundtrip, original, Tolerance);
     }
     

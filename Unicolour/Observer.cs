@@ -2,16 +2,19 @@ namespace Wacton.Unicolour;
 
 public class Observer
 {
-    public static readonly Observer Degree2 = new(Cmf.Degree2, "1931 2\u00b0 Observer");
-    public static readonly Observer Degree10 = new(Cmf.Degree10, "1964 10\u00b0 Observer");
+    public static readonly Observer Degree2 = new(Cmf.Degree2, "1931 2\u00b0 Observer", isPredefined: true);
+    public static readonly Observer Degree10 = new(Cmf.Degree10, "1964 10\u00b0 Observer", isPredefined: true);
     
     public string Name { get; }
-
+    internal bool IsPredefined { get; }
+    
     private readonly Cmf cmf;
-    public Observer(Cmf cmf, string name = Utils.Unnamed)
+    public Observer(Cmf cmf, string name = Utils.Unnamed) : this(cmf, name, isPredefined: false) {}
+    private Observer(Cmf cmf, string name = Utils.Unnamed, bool isPredefined = false)
     {
         this.cmf = cmf;
         Name = name;
+        IsPredefined = isPredefined;
     }
     
     internal double ColourMatchX(int wavelength) => cmf[wavelength].x;

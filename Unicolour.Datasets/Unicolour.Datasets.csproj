@@ -11,14 +11,14 @@
 
   <PropertyGroup>
     <GeneratePackageOnBuild>true</GeneratePackageOnBuild>
-    <Version>5.0.0</Version>
+    <Version>5.0.1</Version>
     <Authors>William Acton</Authors>
     <Description>Datasets for use with 🌈 Wacton.Unicolour</Description>
     <Copyright>William Acton</Copyright>
     <PackageProjectUrl>https://github.com/waacton/Unicolour</PackageProjectUrl>
     <RepositoryUrl>https://github.com/waacton/Unicolour</RepositoryUrl>
     <PackageTags>unicolour colour color colour-data color-data colour-dataset color-dataset colormap colormaps colourmap colourmaps color-palette colour-palette pigments paints</PackageTags>
-    <PackageReleaseNotes>Use strong naming</PackageReleaseNotes>
+    <PackageReleaseNotes>Support Unicolour v9</PackageReleaseNotes>
     <PackageIcon>Resources\Unicolour.Datasets.png</PackageIcon>
     <PackageLicenseFile>LICENSE</PackageLicenseFile>
     <PackageReadmeFile>README_UnicolourDatasets_nuget.md</PackageReadmeFile>

@@ -53,7 +53,9 @@ It can be used to [mix](#mix-colors) and [compare](#compare-colors) colors, and 
 > TSL · XYB ·
 > LMS · IPT · IC<sub>T</sub>C<sub>P</sub> · J<sub>z</sub>a<sub>z</sub>b<sub>z</sub> · J<sub>z</sub>C<sub>z</sub>h<sub>z</sub> ·
 > Oklab · Oklch · Okhsv · Okhsl · Okhwb · Okl<sub>r</sub>ab · Okl<sub>r</sub>ch ·
-> CIECAM02 · CAM16 ·
+> CIECAM02&nbsp;JCh · CIECAM02&nbsp;JMh · CIECAM02&nbsp;Jsh · CIECAM02&nbsp;QCh · CIECAM02&nbsp;QMh · CIECAM02&nbsp;Qsh · CIECAM02-UCS ·
+> CAM16&nbsp;JCh · CAM16&nbsp;JMh · CAM16&nbsp;Jsh · CAM16&nbsp;QCh · CAM16&nbsp;QMh · CAM16&nbsp;Qsh · CAM16-UCS ·
+> Hellwig&nbsp;JCh · Hellwig&nbsp;JMh · Hellwig&nbsp;Jsh · Hellwig&nbsp;QCh · Hellwig&nbsp;QMh · Hellwig&nbsp;Qsh ·
 > HCT ·
 > Munsell&nbsp;HVC ·
 > CMYK&nbsp;/&nbsp;ICC&nbsp;Profile <sup>[?](#use-icc-profiles-for-cmyk-conversion)</sup>
@@ -159,49 +161,67 @@ var (l, c, h) = color.Oklch;
 > var hex = gray.Hex; // #808080
 > ```
 
-| Color&nbsp;space                                                                       | Enum                    | Property       |
-|-----------------------------------------------------------------------------------------|-------------------------|----------------|
-| RGB&nbsp;(0–255)                                                                        | `ColourSpace.Rgb255`    | `.Rgb.Byte255` |
-| RGB                                                                                     | `ColourSpace.Rgb`       | `.Rgb`         |
-| Linear&nbsp;RGB                                                                         | `ColourSpace.RgbLinear` | `.RgbLinear`   |
-| HSB&nbsp;/&nbsp;HSV                                                                     | `ColourSpace.Hsb`       | `.Hsb`         |
-| HSL                                                                                     | `ColourSpace.Hsl`       | `.Hsl`         |
-| HWB                                                                                     | `ColourSpace.Hwb`       | `.Hwb`         |
-| HSI                                                                                     | `ColourSpace.Hsi`       | `.Hsi`         |
-| CIEXYZ                                                                                  | `ColourSpace.Xyz`       | `.Xyz`         |
-| CIExyY                                                                                  | `ColourSpace.Xyy`       | `.Xyy`         |
-| [WXY](https://unicolour.wacton.xyz/wxy-colour-space)                                    | `ColourSpace.Wxy`       | `.Wxy`         |
-| CIELAB                                                                                  | `ColourSpace.Lab`       | `.Lab`         |
-| CIELCh<sub>ab</sub>                                                                     | `ColourSpace.Lchab`     | `.Lchab`       |
-| CIELUV                                                                                  | `ColourSpace.Luv`       | `.Luv`         |
-| CIELCh<sub>uv</sub>                                                                     | `ColourSpace.Lchuv`     | `.Lchuv`       |
-| HSLuv                                                                                   | `ColourSpace.Hsluv`     | `.Hsluv`       |
-| HPLuv                                                                                   | `ColourSpace.Hpluv`     | `.Hpluv`       |
-| YPbPr                                                                                   | `ColourSpace.Ypbpr`     | `.Ypbpr`       |
-| YCbCr&nbsp;/&nbsp;YUV&nbsp;_(digital)_                                                  | `ColourSpace.Ycbcr`     | `.Ycbcr`       |
-| YCgCo                                                                                   | `ColourSpace.Ycgco`     | `.Ycgco`       |
-| YUV&nbsp;_(PAL)_                                                                        | `ColourSpace.Yuv`       | `.Yuv`         |
-| YIQ&nbsp;_(NTSC)_                                                                       | `ColourSpace.Yiq`       | `.Yiq`         |
-| YDbDr&nbsp;_(SECAM)_                                                                    | `ColourSpace.Ydbdr`     | `.Ydbdr`       |
-| TSL                                                                                     | `ColourSpace.Tsl`       | `.Tsl`         |
-| XYB                                                                                     | `ColourSpace.Xyb`       | `.Xyb`         |
-| LMS                                                                                     | `ColourSpace.Lms`       | `.Lms`         |
-| IPT                                                                                     | `ColourSpace.Ipt`       | `.Ipt`         |
-| IC<sub>T</sub>C<sub>P</sub>                                                             | `ColourSpace.Ictcp`     | `.Ictcp`       |
-| J<sub>z</sub>a<sub>z</sub>b<sub>z</sub>                                                 | `ColourSpace.Jzazbz`    | `.Jzazbz`      |
-| J<sub>z</sub>C<sub>z</sub>h<sub>z</sub>                                                 | `ColourSpace.Jzczhz`    | `.Jzczhz`      |
-| Oklab                                                                                   | `ColourSpace.Oklab`     | `.Oklab`       |
-| Oklch                                                                                   | `ColourSpace.Oklch`     | `.Oklch`       |
-| Okhsv                                                                                   | `ColourSpace.Okhsv`     | `.Okhsv`       |
-| Okhsl                                                                                   | `ColourSpace.Okhsl`     | `.Okhsl`       |
-| Okhwb                                                                                   | `ColourSpace.Okhwb`     | `.Okhwb`       |
-| Okl<sub>r</sub>ab                                                                       | `ColourSpace.Oklrab`    | `.Oklrab`      |
-| Okl<sub>r</sub>ch                                                                       | `ColourSpace.Oklrch`    | `.Oklrch`      |
-| CIECAM02                                                                                | `ColourSpace.Cam02`     | `.Cam02`       |
-| CAM16                                                                                   | `ColourSpace.Cam16`     | `.Cam16`       |
-| HCT                                                                                     | `ColourSpace.Hct`       | `.Hct`         |
-| Munsell HVC                                                                             | `ColourSpace.Munsell`   | `.Munsell`     |
-| CMYK&nbsp;/&nbsp;ICC&nbsp;Profile <sup>[?](#use-icc-profiles-for-cmyk-conversion)</sup> | -                       | `.Icc`         |
+| Color&nbsp;space                                                                       | Enum                     | Property                                 |
+|-----------------------------------------------------------------------------------------|--------------------------|------------------------------------------|
+| RGB&nbsp;(0–255)                                                                        | `ColourSpace.Rgb255`     | `.Rgb255`&nbsp;·&nbsp;`.Rgb.Byte255`     |
+| RGB                                                                                     | `ColourSpace.Rgb`        | `.Rgb`                                   |
+| Linear&nbsp;RGB                                                                         | `ColourSpace.RgbLinear`  | `.RgbLinear`                             |
+| HSB&nbsp;/&nbsp;HSV                                                                     | `ColourSpace.Hsb`        | `.Hsb`                                   |
+| HSL                                                                                     | `ColourSpace.Hsl`        | `.Hsl`                                   |
+| HWB                                                                                     | `ColourSpace.Hwb`        | `.Hwb`                                   |
+| HSI                                                                                     | `ColourSpace.Hsi`        | `.Hsi`                                   |
+| CIEXYZ                                                                                  | `ColourSpace.Xyz`        | `.Xyz`                                   |
+| CIExyY                                                                                  | `ColourSpace.Xyy`        | `.Xyy`                                   |
+| [WXY](https://unicolour.wacton.xyz/wxy-colour-space)                                    | `ColourSpace.Wxy`        | `.Wxy`                                   |
+| CIELAB                                                                                  | `ColourSpace.Lab`        | `.Lab`                                   |
+| CIELCh<sub>ab</sub>                                                                     | `ColourSpace.Lchab`      | `.Lchab`                                 |
+| CIELUV                                                                                  | `ColourSpace.Luv`        | `.Luv`                                   |
+| CIELCh<sub>uv</sub>                                                                     | `ColourSpace.Lchuv`      | `.Lchuv`                                 |
+| HSLuv                                                                                   | `ColourSpace.Hsluv`      | `.Hsluv`                                 |
+| HPLuv                                                                                   | `ColourSpace.Hpluv`      | `.Hpluv`                                 |
+| YPbPr                                                                                   | `ColourSpace.Ypbpr`      | `.Ypbpr`                                 |
+| YCbCr&nbsp;/&nbsp;YUV&nbsp;_(digital)_                                                  | `ColourSpace.Ycbcr`      | `.Ycbcr`                                 |
+| YCgCo                                                                                   | `ColourSpace.Ycgco`      | `.Ycgco`                                 |
+| YUV&nbsp;_(PAL)_                                                                        | `ColourSpace.Yuv`        | `.Yuv`                                   |
+| YIQ&nbsp;_(NTSC)_                                                                       | `ColourSpace.Yiq`        | `.Yiq`                                   |
+| YDbDr&nbsp;_(SECAM)_                                                                    | `ColourSpace.Ydbdr`      | `.Ydbdr`                                 |
+| TSL                                                                                     | `ColourSpace.Tsl`        | `.Tsl`                                   |
+| XYB                                                                                     | `ColourSpace.Xyb`        | `.Xyb`                                   |
+| LMS                                                                                     | `ColourSpace.Lms`        | `.Lms`                                   |
+| IPT                                                                                     | `ColourSpace.Ipt`        | `.Ipt`                                   |
+| IC<sub>T</sub>C<sub>P</sub>                                                             | `ColourSpace.Ictcp`      | `.Ictcp`                                 |
+| J<sub>z</sub>a<sub>z</sub>b<sub>z</sub>                                                 | `ColourSpace.Jzazbz`     | `.Jzazbz`                                |
+| J<sub>z</sub>C<sub>z</sub>h<sub>z</sub>                                                 | `ColourSpace.Jzczhz`     | `.Jzczhz`                                |
+| Oklab                                                                                   | `ColourSpace.Oklab`      | `.Oklab`                                 |
+| Oklch                                                                                   | `ColourSpace.Oklch`      | `.Oklch`                                 |
+| Okhsv                                                                                   | `ColourSpace.Okhsv`      | `.Okhsv`                                 |
+| Okhsl                                                                                   | `ColourSpace.Okhsl`      | `.Okhsl`                                 |
+| Okhwb                                                                                   | `ColourSpace.Okhwb`      | `.Okhwb`                                 |
+| Okl<sub>r</sub>ab                                                                       | `ColourSpace.Oklrab`     | `.Oklrab`                                |
+| Okl<sub>r</sub>ch                                                                       | `ColourSpace.Oklrch`     | `.Oklrch`                                |
+| CIECAM02&nbsp;JCh                                                                       | `ColourSpace.Cam02Jch`   | `.Cam02Jch`&nbsp;·&nbsp;`.Cam02.Jch`     |
+| CIECAM02&nbsp;JMh                                                                       | `ColourSpace.Cam02Jmh`   | `.Cam02Jmh`&nbsp;·&nbsp;`.Cam02.Jmh`     |
+| CIECAM02&nbsp;Jsh                                                                       | `ColourSpace.Cam02Jsh`   | `.Cam02Jsh`&nbsp;·&nbsp;`.Cam02.Jsh`     |
+| CIECAM02&nbsp;QCh                                                                       | `ColourSpace.Cam02Qch`   | `.Cam02Qch`&nbsp;·&nbsp;`.Cam02.Qch`     |
+| CIECAM02&nbsp;QMh                                                                       | `ColourSpace.Cam02Qmh`   | `.Cam02Qmh`&nbsp;·&nbsp;`.Cam02.Qmh`     |
+| CIECAM02&nbsp;Qsh                                                                       | `ColourSpace.Cam02Qsh`   | `.Cam02Qsh`&nbsp;·&nbsp;`.Cam02.Qsh`     |
+| CIECAM02-UCS                                                                            | `ColourSpace.Cam02Ucs`   | `.Cam02Ucs`                              |
+| CAM16&nbsp;JCh                                                                          | `ColourSpace.Cam16Jch`   | `.Cam16Jch`&nbsp;·&nbsp;`.Cam16.Jch`     |
+| CAM16&nbsp;JMh                                                                          | `ColourSpace.Cam16Jmh`   | `.Cam16Jmh`&nbsp;·&nbsp;`.Cam16.Jmh`     |
+| CAM16&nbsp;Jsh                                                                          | `ColourSpace.Cam16Jsh`   | `.Cam16Jsh`&nbsp;·&nbsp;`.Cam16.Jsh`     |
+| CAM16&nbsp;QCh                                                                          | `ColourSpace.Cam16Qch`   | `.Cam16Qch`&nbsp;·&nbsp;`.Cam16.Qch`     |
+| CAM16&nbsp;QMh                                                                          | `ColourSpace.Cam16Qmh`   | `.Cam16Qmh`&nbsp;·&nbsp;`.Cam16.Qmh`     |
+| CAM16&nbsp;Qsh                                                                          | `ColourSpace.Cam16Qsh`   | `.Cam16Qsh`&nbsp;·&nbsp;`.Cam16.Qsh`     |
+| CAM16-UCS                                                                               | `ColourSpace.Cam16Ucs`   | `.Cam16Ucs`                              |
+| Hellwig&nbsp;JCh                                                                        | `ColourSpace.HellwigJch` | `.HellwigJch`&nbsp;·&nbsp;`.Hellwig.Jch` |
+| Hellwig&nbsp;JMh                                                                        | `ColourSpace.HellwigJmh` | `.HellwigJmh`&nbsp;·&nbsp;`.Hellwig.Jmh` |
+| Hellwig&nbsp;Jsh                                                                        | `ColourSpace.HellwigJsh` | `.HellwigJsh`&nbsp;·&nbsp;`.Hellwig.Jsh` |
+| Hellwig&nbsp;QCh                                                                        | `ColourSpace.HellwigQch` | `.HellwigQch`&nbsp;·&nbsp;`.Hellwig.Qch` |
+| Hellwig&nbsp;QMh                                                                        | `ColourSpace.HellwigQmh` | `.HellwigQmh`&nbsp;·&nbsp;`.Hellwig.Qmh` |
+| Hellwig&nbsp;Qsh                                                                        | `ColourSpace.HellwigQsh` | `.HellwigQsh`&nbsp;·&nbsp;`.Hellwig.Qsh` |
+| HCT                                                                                     | `ColourSpace.Hct`        | `.Hct`                                   |
+| Munsell&nbsp;HVC                                                                        | `ColourSpace.Munsell`    | `.Munsell`                               |
+| CMYK&nbsp;/&nbsp;ICC&nbsp;Profile <sup>[?](#use-icc-profiles-for-cmyk-conversion)</sup> | -                        | `.Icc`                                   |
 
 
 
@@ -297,6 +317,8 @@ var difference = red.Difference(blue, DeltaE.Cie76);
 | ΔE<sub>z</sub>                                                    | `DeltaE.Z`                 |
 | ΔE<sub>HyAB</sub>                                                 | `DeltaE.Hyab`              |
 | ΔE<sub>OK</sub>                                                   | `DeltaE.Ok`                |
+| ΔE<sub>OK2</sub>                                                  | `DeltaE.Ok2`               |
+| ΔE<sub>OKr2</sub>                                                 | `DeltaE.Okr2`              |
 | ΔE<sub>CAM02</sub>                                                | `DeltaE.Cam02`             |
 | ΔE<sub>CAM16</sub>                                                | `DeltaE.Cam16`             |
 
@@ -460,7 +482,7 @@ either because conversion formulas have limitations or because a user passes the
 Although these values don't make sense to use, they should propagate safely and avoid triggering exceptions.
 ```c#
 var bad1 = new Unicolour(ColourSpace.Oklab, double.NegativeInfinity, double.NaN, double.Epsilon);
-var bad2 = new Unicolour(ColourSpace.Cam16, double.NaN, double.MaxValue, double.MinValue);
+var bad2 = new Unicolour(ColourSpace.Cam16Ucs, double.NaN, double.MaxValue, double.MinValue);
 var bad3 = bad1.Mix(bad2, ColourSpace.Hct, amount: double.PositiveInfinity);
 ```
 
@@ -625,6 +647,7 @@ Some commonly used profiles can be found in the [ICC profile registry](https://w
 - Parameters
   - ICC profile (`.icc` file)
   - Rendering intent
+  - Clipping policy for negative XYZ values (when PCS is LAB and PCS adjustment is required)
 
 ### White points
 Most color spaces are impacted by the reference white point.

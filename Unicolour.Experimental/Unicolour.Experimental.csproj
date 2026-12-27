@@ -11,14 +11,14 @@
 
   <PropertyGroup>
     <GeneratePackageOnBuild>true</GeneratePackageOnBuild>
-    <Version>3.0.0</Version>
+    <Version>3.0.1</Version>
     <Authors>William Acton</Authors>
     <Description>Experimental additions to 🌈 Wacton.Unicolour</Description>
     <Copyright>William Acton</Copyright>
     <PackageProjectUrl>https://github.com/waacton/Unicolour</PackageProjectUrl>
     <RepositoryUrl>https://github.com/waacton/Unicolour</RepositoryUrl>
     <PackageTags>unicolour colour color pigments pigment-mixing paints paint-mixing kubelka-munk colour-wheel color-wheel colour-harmony color-harmony reflectance pigment-generation reflectance-curves spectral.js</PackageTags>
-    <PackageReleaseNotes>Use strong naming</PackageReleaseNotes>
+    <PackageReleaseNotes>Support Unicolour v9</PackageReleaseNotes>
     <PackageIcon>Resources\Unicolour.Experimental.png</PackageIcon>
     <PackageLicenseFile>LICENSE</PackageLicenseFile>
     <PackageReadmeFile>README_UnicolourExperimental_nuget.md</PackageReadmeFile>
